@@ -21,8 +21,8 @@ class OrganizationSearchDemandTest extends TestCase
     {
         $subject = new OrganizationSearchDemand();
         $subject->setTerm('Hello')->setSubscriptionTypes([SubscriptionType::MEMBERSHIP]);
-        self::assertArrayHasKey('term', $subject->toArray());
-        self::assertSame('Hello', $subject->toArray()['term']);
+        $this->assertArrayHasKey('term', $subject->toArray());
+        $this->assertSame('Hello', $subject->toArray()['term']);
 
         $expectedJson = json_encode([
             'term' => 'Hello',
@@ -31,7 +31,7 @@ class OrganizationSearchDemandTest extends TestCase
             'withVoucherCodes' => false,
             'withElts' => false,
         ], JSON_THROW_ON_ERROR);
-        self::assertSame($expectedJson, json_encode($subject, JSON_THROW_ON_ERROR));
+        $this->assertSame($expectedJson, json_encode($subject, JSON_THROW_ON_ERROR));
     }
 
     public function testNullValuesAreIgnoredFromSerialization(): void
@@ -39,8 +39,8 @@ class OrganizationSearchDemandTest extends TestCase
         $subject = new OrganizationSearchDemand();
         $subject->setTerm('Hello');
         $subject->setWithVoucherCodes();
-        self::assertArrayHasKey('term', $subject->toArray());
-        self::assertSame('Hello', $subject->toArray()['term']);
+        $this->assertArrayHasKey('term', $subject->toArray());
+        $this->assertSame('Hello', $subject->toArray()['term']);
 
         $expectedJson = json_encode([
             'term' => 'Hello',
@@ -48,7 +48,7 @@ class OrganizationSearchDemandTest extends TestCase
             'withVoucherCodes' => true,
             'withElts' => false,
         ], JSON_THROW_ON_ERROR);
-        self::assertSame($expectedJson, json_encode($subject, JSON_THROW_ON_ERROR));
+        $this->assertSame($expectedJson, json_encode($subject, JSON_THROW_ON_ERROR));
     }
 
     public function testWithSubscriptionsSetsValueAsExpected(): void
@@ -56,7 +56,7 @@ class OrganizationSearchDemandTest extends TestCase
         $demand = new OrganizationSearchDemand();
         $demand->setSubscriptionTypes([SubscriptionType::MEMBERSHIP, SubscriptionType::PSL]);
 
-        self::assertSame([SubscriptionType::MEMBERSHIP, SubscriptionType::PSL], $demand->getSubscriptionTypes());
+        $this->assertSame([SubscriptionType::MEMBERSHIP, SubscriptionType::PSL], $demand->getSubscriptionTypes());
     }
 
     #[DataProvider('setMembersRangeAsExpectedDataProvider')]
@@ -65,7 +65,7 @@ class OrganizationSearchDemandTest extends TestCase
         $demand = new OrganizationSearchDemand();
         $demand->setMembersRange($input);
 
-        self::assertSame($expectation, $demand->getMembersRange());
+        $this->assertSame($expectation, $demand->getMembersRange());
     }
 
     public static function setMembersRangeAsExpectedDataProvider(): array

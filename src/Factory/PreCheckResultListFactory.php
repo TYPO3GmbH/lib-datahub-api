@@ -26,8 +26,6 @@ class PreCheckResultListFactory extends AbstractFactory
      */
     public static function fromArray(array $list): array
     {
-        return array_map(static function (array $data): PreCheckResult {
-            return PreCheckResultFactory::fromArray($data);
-        }, $list['entities']);
+        return array_map(PreCheckResultFactory::fromArray(...), $list['entities']);
     }
 }

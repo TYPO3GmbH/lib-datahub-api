@@ -24,9 +24,9 @@ class MailAddressFilterApiTest extends AbstractApiTestCase
         ]);
         $api = new MailAddressFilterApi($this->getClient($handler));
         $response = $api->getAllMailAddressFilters();
-        self::assertCount(3, $response);
-        self::assertEquals('de', $response[0]->getPattern());
-        self::assertEquals('ALLOWED_TLD', $response[0]->getType());
+        $this->assertCount(3, $response);
+        $this->assertEquals('de', $response[0]->getPattern());
+        $this->assertEquals('ALLOWED_TLD', $response[0]->getType());
     }
 
     public function testGetMailAddressFilter(): void
@@ -36,8 +36,8 @@ class MailAddressFilterApiTest extends AbstractApiTestCase
         ]);
         $api = new MailAddressFilterApi($this->getClient($handler));
         $entity = $api->getMailAddressFilter('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('de', $entity->getPattern());
-        self::assertEquals('ALLOWED_TLD', $entity->getType());
+        $this->assertEquals('de', $entity->getPattern());
+        $this->assertEquals('ALLOWED_TLD', $entity->getType());
     }
 
     public function testCreateMailAddressFilter(): void
@@ -47,8 +47,8 @@ class MailAddressFilterApiTest extends AbstractApiTestCase
         ]);
         $api = new MailAddressFilterApi($this->getClient($handler));
         $entity = $api->createMailAddressFilter($this->getTestMailAddressFilter());
-        self::assertEquals('de', $entity->getPattern());
-        self::assertEquals('ALLOWED_TLD', $entity->getType());
+        $this->assertEquals('de', $entity->getPattern());
+        $this->assertEquals('ALLOWED_TLD', $entity->getType());
     }
 
     public function testUpdateMailAddressFilter(): void
@@ -58,8 +58,8 @@ class MailAddressFilterApiTest extends AbstractApiTestCase
         ]);
         $api = new MailAddressFilterApi($this->getClient($handler));
         $entity = $api->updateMailAddressFilter('00000000-0000-0000-0000-000000000000', $this->getTestMailAddressFilter());
-        self::assertEquals('de', $entity->getPattern());
-        self::assertEquals('ALLOWED_TLD', $entity->getType());
+        $this->assertEquals('de', $entity->getPattern());
+        $this->assertEquals('ALLOWED_TLD', $entity->getType());
     }
 
     public function testDeleteMailAddressFilter(): void
@@ -74,7 +74,7 @@ class MailAddressFilterApiTest extends AbstractApiTestCase
         } catch (\Exception) {
             $anExceptionWasThrown = true;
         }
-        self::assertFalse($anExceptionWasThrown);
+        $this->assertFalse($anExceptionWasThrown);
     }
 
     private function getTestMailAddressFilter(): MailAddressFilter

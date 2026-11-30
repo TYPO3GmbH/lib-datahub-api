@@ -26,11 +26,11 @@ class EltsAccessTokenApiTest extends AbstractApiTestCase
         $eltsToken->setDescription('Test-Description');
         $response = (new EltsAccessTokenApi($this->getClient($handler)))->createEltsAccessToken('oelie-boelie', $eltsToken);
 
-        self::assertEquals('oelie', $response->getUser()->getUsername());
-        self::assertEquals('aaabbbccc', $response->getToken());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('Test', $response->getName());
-        self::assertEquals('Test-Description', $response->getDescription());
+        $this->assertEquals('oelie', $response->getUser()->getUsername());
+        $this->assertEquals('aaabbbccc', $response->getToken());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('Test', $response->getName());
+        $this->assertEquals('Test-Description', $response->getDescription());
     }
 
     public function testGetEltsAccessToken(): void
@@ -40,10 +40,10 @@ class EltsAccessTokenApiTest extends AbstractApiTestCase
         ]);
         $response = (new EltsAccessTokenApi($this->getClient($handler)))->getEltsAccessToken('00000000-0000-0000-0000-000000000000');
 
-        self::assertEquals('oelie', $response->getUser()->getUsername());
-        self::assertEquals('aaabbbccc', $response->getToken());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('Test', $response->getName());
-        self::assertEquals('Test-Description', $response->getDescription());
+        $this->assertEquals('oelie', $response->getUser()->getUsername());
+        $this->assertEquals('aaabbbccc', $response->getToken());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('Test', $response->getName());
+        $this->assertEquals('Test-Description', $response->getDescription());
     }
 }

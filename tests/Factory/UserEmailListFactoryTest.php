@@ -22,7 +22,7 @@ class UserEmailListFactoryTest extends TestCase
     {
         $list = UserEmailListFactory::fromArray($data);
         foreach ($list as $entity) {
-            self::assertInstanceOf(UserEmail::class, $entity);
+            $this->assertInstanceOf(UserEmail::class, $entity);
         }
     }
 
@@ -42,7 +42,7 @@ class UserEmailListFactoryTest extends TestCase
                         ],
                     ],
                     'length' => 2,
-                    'type' => 'App\\Dto\\EntityList\\UserEmailList',
+                    'type' => \App\Dto\EntityList\UserEmailList::class,
                 ],
             ],
         ];

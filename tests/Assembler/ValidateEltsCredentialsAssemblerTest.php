@@ -25,7 +25,7 @@ class ValidateEltsCredentialsAssemblerTest extends TestCase
         $assembler = new ValidateEltsCredentialsAssembler();
         $dto = $assembler->create($data)->getDto();
 
-        self::assertSame($data['username'], $dto->username);
-        self::assertSame($data['token'], $dto->token);
+        $this->assertSame($data['username'], $dto->username);
+        $this->assertSame($data['token'], $dto->token);
     }
 }

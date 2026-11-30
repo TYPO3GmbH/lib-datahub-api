@@ -20,10 +20,10 @@ class LinkFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = LinkFactory::fromArray($data);
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['type'], $entity->getType());
-        self::assertEquals($data['value'], $entity->getValue());
-        self::assertEquals($data['highlight'], $entity->isHighlight());
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['type'], $entity->getType());
+        $this->assertEquals($data['value'], $entity->getValue());
+        $this->assertEquals($data['highlight'], $entity->isHighlight());
     }
 
     public static function factoryDataProvider(): array

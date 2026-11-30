@@ -18,10 +18,6 @@ class MergeCompanyDto extends AbstractDto
     /**
      * This property contains the UUID of the entity
      * that value should be used.
-     *
-     * @Assert\NotBlank
-     *
-     * @Assert\Uuid
      */
     #[Assert\NotBlank]
     #[Assert\Uuid]
@@ -30,10 +26,6 @@ class MergeCompanyDto extends AbstractDto
     /**
      * This property contains the UUID of the entity
      * that value should be used.
-     *
-     * @Assert\NotBlank
-     *
-     * @Assert\Uuid
      */
     #[Assert\NotBlank]
     #[Assert\Uuid]
@@ -42,10 +34,6 @@ class MergeCompanyDto extends AbstractDto
     /**
      * This property contains the UUID of the entity
      * that value should be used.
-     *
-     * @Assert\NotBlank
-     *
-     * @Assert\Uuid
      */
     #[Assert\NotBlank]
     #[Assert\Uuid]
@@ -54,10 +42,6 @@ class MergeCompanyDto extends AbstractDto
     /**
      * This property contains the UUID of the entity
      * that value should be used.
-     *
-     * @Assert\NotBlank
-     *
-     * @Assert\Uuid
      */
     #[Assert\NotBlank]
     #[Assert\Uuid]
@@ -66,10 +50,6 @@ class MergeCompanyDto extends AbstractDto
     /**
      * This property contains the UUID of the entity
      * that value should be used.
-     *
-     * @Assert\NotBlank
-     *
-     * @Assert\Uuid
      */
     #[Assert\NotBlank]
     #[Assert\Uuid]
@@ -79,8 +59,6 @@ class MergeCompanyDto extends AbstractDto
      * This property contains the emails to use for each EmailType.
      *
      * @var array<string, int>
-     *
-     * @Assert\NotBlank
      */
     #[Assert\NotBlank]
     public array $emails = [];

@@ -28,7 +28,7 @@ class OrderFactory extends AbstractFactory
     {
         $arrayResponse = self::responseToArray($response);
         $data = array_map(
-            static fn (array $orderData) => self::fromArray($orderData),
+            self::fromArray(...),
             $arrayResponse['data']
         );
 

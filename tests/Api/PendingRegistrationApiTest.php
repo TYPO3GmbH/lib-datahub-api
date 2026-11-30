@@ -22,7 +22,7 @@ class PendingRegistrationApiTest extends AbstractApiTestCase
         ]);
         $api = new PendingRegistrationApi($this->getClient($handler));
         $response = $api->getPendingRegistration('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('oelie-boelie', $response->getUsername());
+        $this->assertEquals('oelie-boelie', $response->getUsername());
     }
 
     public function testGetPendingRegistrations(): void
@@ -32,8 +32,8 @@ class PendingRegistrationApiTest extends AbstractApiTestCase
         ]);
         $api = new PendingRegistrationApi($this->getClient($handler));
         $response = $api->getPendingRegistrations();
-        self::assertCount(1, $response);
-        self::assertEquals('oelie-boelie', $response[0]['username']);
+        $this->assertCount(1, $response);
+        $this->assertEquals('oelie-boelie', $response[0]['username']);
     }
 
     public function testApproveRegistration(): void
@@ -43,7 +43,7 @@ class PendingRegistrationApiTest extends AbstractApiTestCase
         ]);
         $api = new PendingRegistrationApi($this->getClient($handler));
         $response = $api->approveRegistration('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('oelie-boelie', $response->getUsername());
+        $this->assertEquals('oelie-boelie', $response->getUsername());
     }
 
     public function testDeclineRegistration(): void
@@ -58,6 +58,6 @@ class PendingRegistrationApiTest extends AbstractApiTestCase
         } catch (\Exception) {
             $anExceptionWasThrown = true;
         }
-        self::assertFalse($anExceptionWasThrown);
+        $this->assertFalse($anExceptionWasThrown);
     }
 }

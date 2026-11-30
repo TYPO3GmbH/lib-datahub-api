@@ -23,18 +23,18 @@ class LicenseFactoryTest extends TestCase
     {
         $entity = LicenseFactory::fromArray($data);
 
-        self::assertSame($data['uuid'], $entity->getUuid());
-        self::assertSame($data['type'], $entity->getType());
-        self::assertSame($data['history'], $entity->getHistory());
-        self::assertSame($data['status'], $entity->getStatus());
-        self::assertSame($data['createdAt'], $entity->getCreatedAt()->format(\DateTimeInterface::ATOM));
-        self::assertSame($data['validUntil'], $entity->getValidUntil()->format(\DateTimeInterface::ATOM));
-        self::assertSame($data['currentJti'], $entity->getCurrentJti());
-        self::assertSame($data['subscriptionUuid'], $entity->getSubscriptionUuid());
-        self::assertSame($data['eltsPlanUuid'], $entity->getEltsPlanUuid());
-        self::assertSame($data['eltsRuntimeUuid'], $entity->getEltsRuntimeUuid());
-        self::assertSame($data['eltsVersion'], $entity->getEltsVersion());
-        self::assertSame($data['usedFor'] ?? null, $entity->getUsedFor());
+        $this->assertSame($data['uuid'], $entity->getUuid());
+        $this->assertSame($data['type'], $entity->getType());
+        $this->assertSame($data['history'], $entity->getHistory());
+        $this->assertSame($data['status'], $entity->getStatus());
+        $this->assertSame($data['createdAt'], $entity->getCreatedAt()->format(\DateTimeInterface::ATOM));
+        $this->assertSame($data['validUntil'], $entity->getValidUntil()->format(\DateTimeInterface::ATOM));
+        $this->assertSame($data['currentJti'], $entity->getCurrentJti());
+        $this->assertSame($data['subscriptionUuid'], $entity->getSubscriptionUuid());
+        $this->assertSame($data['eltsPlanUuid'], $entity->getEltsPlanUuid());
+        $this->assertSame($data['eltsRuntimeUuid'], $entity->getEltsRuntimeUuid());
+        $this->assertSame($data['eltsVersion'], $entity->getEltsVersion());
+        $this->assertSame($data['usedFor'] ?? null, $entity->getUsedFor());
     }
 
     public static function factoryDataProvider(): array

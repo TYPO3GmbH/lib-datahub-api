@@ -13,7 +13,7 @@ namespace T3G\DatahubApiLibrary\Tests\Api;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
-use Http\Factory\Guzzle\RequestFactory;
+use GuzzleHttp\Psr7\HttpFactory;
 use Monolog\Handler\StreamHandler;
 use Monolog\Logger;
 use PHPUnit\Framework\TestCase;
@@ -30,6 +30,6 @@ abstract class AbstractApiTestCase extends TestCase
         $logger = new Logger('testing-channel');
         $logger->pushHandler(new StreamHandler(__DIR__ . '/../../test.log', Logger::DEBUG));
 
-        return new DataHubClient($client, new RequestFactory(), 'SomeToken', 'https://datahub.typo3.com/api', $logger);
+        return new DataHubClient($client, new HttpFactory(), 'SomeToken', 'https://datahub.typo3.com/api', $logger);
     }
 }

@@ -28,20 +28,20 @@ class CheckoutPayloadDtoTest extends TestCase
             'licensesUsedFor' => [['example.com, www.example.com', 'shop.example.com']],
         ];
 
-        self::assertSame($data, CheckoutPayloadDto::fromArray($data)->toArray());
+        $this->assertSame($data, CheckoutPayloadDto::fromArray($data)->toArray());
     }
 
     public function testDefaults(): void
     {
         $payload = CheckoutPayloadDto::fromArray(['items' => [['priceId' => 'price_1', 'quantity' => 1]], 'addressUuid' => '', 'offerUuid' => '']);
 
-        self::assertSame([], $payload->items[0]->metadata);
-        self::assertNull($payload->addressUuid);
-        self::assertNull($payload->referenceNumber);
-        self::assertFalse($payload->payByInvoice);
-        self::assertNull($payload->offerUuid);
-        self::assertNull($payload->legalBody);
-        self::assertSame([], $payload->licensesUsedFor);
+        $this->assertSame([], $payload->items[0]->metadata);
+        $this->assertNull($payload->addressUuid);
+        $this->assertNull($payload->referenceNumber);
+        $this->assertFalse($payload->payByInvoice);
+        $this->assertNull($payload->offerUuid);
+        $this->assertNull($payload->legalBody);
+        $this->assertSame([], $payload->licensesUsedFor);
     }
 
     public static function invalidPayloadDataProvider(): \Iterator

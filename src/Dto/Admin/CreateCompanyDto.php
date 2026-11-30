@@ -16,17 +16,9 @@ use T3G\DatahubApiLibrary\Enum\CompanyType;
 
 class CreateCompanyDto extends AbstractDto
 {
-    /**
-     * @Assert\NotBlank
-     */
     #[Assert\NotBlank]
     public string $title;
 
-    /**
-     * @Assert\NotBlank
-     *
-     * @Assert\Choice(callback={"T3G\DatahubApiLibrary\Enum\CompanyType", "getAvailableOptions"})
-     */
     #[Assert\NotBlank]
     #[Assert\Choice(callback: [CompanyType::class, 'getAvailableOptions'])]
     public string $companyType;

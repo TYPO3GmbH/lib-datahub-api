@@ -12,7 +12,7 @@ namespace T3G\DatahubApiLibrary\Entity;
 
 use T3G\DatahubApiLibrary\BitMask\AddressType;
 
-class Address implements \JsonSerializable
+class Address implements \JsonSerializable, \Stringable
 {
     use ChecksumTrait;
     private string $uuid = '';

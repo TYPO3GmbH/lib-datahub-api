@@ -22,7 +22,7 @@ class InvoiceFactoryTest extends TestCase
     {
         $entity = InvoiceFactory::fromArray($data);
         $this->internalTestFactory($data, $entity);
-        self::assertEquals($data['documentType'], $entity->getDocumentType());
+        $this->assertEquals($data['documentType'], $entity->getDocumentType());
     }
 
     #[DataProvider('creditNoteDataProvider')]
@@ -30,7 +30,7 @@ class InvoiceFactoryTest extends TestCase
     {
         $entity = InvoiceFactory::fromArray($data);
         $this->internalTestFactory($data, $entity);
-        self::assertEquals($data['documentType'], $entity->getDocumentType());
+        $this->assertEquals($data['documentType'], $entity->getDocumentType());
     }
 
     #[DataProvider('documentTypeMissingDataProvider')]
@@ -38,7 +38,7 @@ class InvoiceFactoryTest extends TestCase
     {
         $entity = InvoiceFactory::fromArray($data);
         $this->internalTestFactory($data, $entity);
-        self::assertEquals('invoice', $entity->getDocumentType());
+        $this->assertEquals('invoice', $entity->getDocumentType());
     }
 
     #[DataProvider('emptyDocumentTypeDataProvider')]
@@ -46,7 +46,7 @@ class InvoiceFactoryTest extends TestCase
     {
         $entity = InvoiceFactory::fromArray($data);
         $this->internalTestFactory($data, $entity);
-        self::assertEquals('invoice', $entity->getDocumentType());
+        $this->assertEquals('invoice', $entity->getDocumentType());
     }
 
     public static function emptyDocumentTypeDataProvider(): array
@@ -145,11 +145,11 @@ class InvoiceFactoryTest extends TestCase
 
     public function internalTestFactory(array $data, Invoice $entity): void
     {
-        self::assertEquals($data['link'], $entity->getLink());
-        self::assertEquals((new \DateTime('2020-01-10T00:00:00+00:00'))->getTimestamp(), $entity->getDate()->getTimestamp());
-        self::assertEquals($data['uuid'] ?? '', $entity->getUuid());
-        self::assertEquals($data['identifier'] ?? '', $entity->getIdentifier());
-        self::assertEquals($data['title'] ?? '', $entity->getTitle());
-        self::assertEquals($data['number'] ?? '', $entity->getNumber());
+        $this->assertEquals($data['link'], $entity->getLink());
+        $this->assertEquals((new \DateTime('2020-01-10T00:00:00+00:00'))->getTimestamp(), $entity->getDate()->getTimestamp());
+        $this->assertEquals($data['uuid'] ?? '', $entity->getUuid());
+        $this->assertEquals($data['identifier'] ?? '', $entity->getIdentifier());
+        $this->assertEquals($data['title'] ?? '', $entity->getTitle());
+        $this->assertEquals($data['number'] ?? '', $entity->getNumber());
     }
 }

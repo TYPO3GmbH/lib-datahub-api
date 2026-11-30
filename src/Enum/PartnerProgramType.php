@@ -38,7 +38,7 @@ final class PartnerProgramType extends AbstractEnum
 
     public static function getWeight(?string $option): float
     {
-        return self::$optionWeights[$option] ?? 0.0;
+        return self::$optionWeights[$option ?? ''] ?? 0.0;
     }
 
     public static function hasAccessToPartnerExclusiveOffers(string $option): bool

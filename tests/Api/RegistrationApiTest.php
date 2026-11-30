@@ -23,13 +23,13 @@ class RegistrationApiTest extends AbstractApiTestCase
         ]);
         $api = new RegistrationApi($this->getClient($handler));
         $response = $api->register($this->getTestRegistration());
-        self::assertEquals('oelie-boelie', $response->getUsername());
-        self::assertEquals('oelie@boelie.nl', $response->getEmail());
-        self::assertEquals('Oelie', $response->getFirstName());
-        self::assertEquals('Boelie', $response->getLastName());
-        self::assertEquals('lidl', $response->getLocation());
-        self::assertEquals('a9fde411-e46f-4fca-80f4-347bf3b57ca3', $response->getRegistrationCode());
-        self::assertEquals('2020-04-13T14:24:21+00:00', $response->getValidUntil()->format(\DateTimeInterface::ATOM));
+        $this->assertEquals('oelie-boelie', $response->getUsername());
+        $this->assertEquals('oelie@boelie.nl', $response->getEmail());
+        $this->assertEquals('Oelie', $response->getFirstName());
+        $this->assertEquals('Boelie', $response->getLastName());
+        $this->assertEquals('lidl', $response->getLocation());
+        $this->assertEquals('a9fde411-e46f-4fca-80f4-347bf3b57ca3', $response->getRegistrationCode());
+        $this->assertEquals('2020-04-13T14:24:21+00:00', $response->getValidUntil()->format(\DateTimeInterface::ATOM));
     }
 
     public function testConfirmRegistration(): void
@@ -40,10 +40,10 @@ class RegistrationApiTest extends AbstractApiTestCase
         ]);
         $api = new RegistrationApi($this->getClient($handler));
         $user = $api->confirmRegistration('a9fde411-e46f-4fca-80f4-347bf3b57ca3');
-        self::assertEquals('oelie-boelie', $user->getUsername());
+        $this->assertEquals('oelie-boelie', $user->getUsername());
 
         $user = $api->confirmRegistration('a9fde411-e46f-4fca-80f4-347bf3b57ca3');
-        self::assertEquals('oelie-boelie', $user->getUsername());
+        $this->assertEquals('oelie-boelie', $user->getUsername());
     }
 
     public function getTestRegistration(): Registration

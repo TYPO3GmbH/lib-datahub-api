@@ -24,7 +24,7 @@ class SystemMessageListFactory extends AbstractFactory
         $arrayResponse = self::responseToArray($response);
         /** @var array<array{uuid: string, title?: ?string, message?: ?string, createdAt?: ?string, active?: ?bool}> $data */
         $data = array_map(
-            static fn (array $systemMessageData) => self::fromArray($systemMessageData),
+            self::fromArray(...),
             $arrayResponse['entities']
         );
 

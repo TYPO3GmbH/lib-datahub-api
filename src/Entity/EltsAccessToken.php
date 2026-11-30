@@ -18,7 +18,7 @@ class EltsAccessToken implements \JsonSerializable
     private ?\DateTimeInterface $validUntil = null;
     private string $token = '';
     private \DateTimeInterface $createdAt;
-    private ?User $user;
+    private ?User $user = null;
 
     /**
      * @return array<string, mixed>

@@ -19,7 +19,7 @@ class AddressTest extends TestCase
     #[DataProvider('deutschePostDataProvider')]
     public function testDeutschePostAddressConversion(Address $address, array $expected): void
     {
-        self::assertEquals($expected, $address->toDeutschePostArray());
+        $this->assertEquals($expected, $address->toDeutschePostArray());
     }
 
     public static function deutschePostDataProvider(): array

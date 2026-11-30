@@ -24,7 +24,7 @@ class CompanyTest extends TestCase
     #[DataProvider('emailDataProvider')]
     public function testEmails(Company $company, int $type, bool $onlyOptIn, ?string $expected): void
     {
-        self::assertEquals($expected, $company->getEmailByType($type, $onlyOptIn));
+        $this->assertEquals($expected, $company->getEmailByType($type, $onlyOptIn));
     }
 
     public static function emailDataProvider(): array
@@ -290,7 +290,7 @@ class CompanyTest extends TestCase
         $expectation = [$address2, $address3];
         $result = $company->getAddressesByType(AddressType::TYPE_INVOICE);
 
-        self::assertEquals($expectation, $result);
-        self::assertTrue(array_is_list($result));
+        $this->assertEquals($expectation, $result);
+        $this->assertTrue(array_is_list($result));
     }
 }

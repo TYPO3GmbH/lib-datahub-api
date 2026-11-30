@@ -22,12 +22,12 @@ class ResourceApiTest extends AbstractApiTestCase
         ]);
         $api = new ResourceApi($this->getClient($handler));
         $response = $api->getUser('oelie-boelie');
-        self::assertEquals('oelie-boelie', $response->getUsername());
-        self::assertCount(2, $response->getAddresses());
-        self::assertCount(2, $response->getPostalAddresses());
-        self::assertCount(2, $response->getLinks());
-        self::assertCount(1, $response->getCertifications());
-        self::assertEquals('COMMUNITY', $response->getMembership()->getSubscriptionSubType());
+        $this->assertEquals('oelie-boelie', $response->getUsername());
+        $this->assertCount(2, $response->getAddresses());
+        $this->assertCount(2, $response->getPostalAddresses());
+        $this->assertCount(2, $response->getLinks());
+        $this->assertCount(1, $response->getCertifications());
+        $this->assertEquals('COMMUNITY', $response->getMembership()->getSubscriptionSubType());
     }
 
     public function testGetUserList(): void
@@ -37,11 +37,11 @@ class ResourceApiTest extends AbstractApiTestCase
         ]);
         $api = new ResourceApi($this->getClient($handler));
         $response = $api->getUserList(['max.muster', 'fritz.fuscher'], ['user.base']);
-        self::assertCount(2, $response);
-        self::assertEquals('max.muster', $response[0]->getUsername());
-        self::assertEquals('fritz.fuscher', $response[1]->getUsername());
-        self::assertNull($response[0]->getFirstName());
-        self::assertNull($response[1]->getFirstName());
+        $this->assertCount(2, $response);
+        $this->assertEquals('max.muster', $response[0]->getUsername());
+        $this->assertEquals('fritz.fuscher', $response[1]->getUsername());
+        $this->assertNull($response[0]->getFirstName());
+        $this->assertNull($response[1]->getFirstName());
     }
 
     public function testGetUserListWithNames(): void
@@ -51,11 +51,11 @@ class ResourceApiTest extends AbstractApiTestCase
         ]);
         $api = new ResourceApi($this->getClient($handler));
         $response = $api->getUserList(['max.muster', 'fritz.fuscher'], ['user.base', 'user.name']);
-        self::assertCount(2, $response);
-        self::assertEquals('max.muster', $response[0]->getUsername());
-        self::assertEquals('fritz.fuscher', $response[1]->getUsername());
-        self::assertEquals('Max', $response[0]->getFirstName());
-        self::assertEquals('Fritz', $response[1]->getFirstName());
+        $this->assertCount(2, $response);
+        $this->assertEquals('max.muster', $response[0]->getUsername());
+        $this->assertEquals('fritz.fuscher', $response[1]->getUsername());
+        $this->assertEquals('Max', $response[0]->getFirstName());
+        $this->assertEquals('Fritz', $response[1]->getFirstName());
     }
 
     public function testGetCertification(): void
@@ -65,13 +65,13 @@ class ResourceApiTest extends AbstractApiTestCase
         ]);
         $api = new ResourceApi($this->getClient($handler));
         $response = $api->getCertification('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('TCCC', $response->getType());
-        self::assertEquals('10.4', $response->getVersion());
-        self::assertEquals('Certifuncation', $response->getExamLocation());
-        self::assertEquals('PASSED', $response->getExamTestResult());
-        self::assertEquals('PRESENCE', $response->getAuditType());
-        self::assertEquals('PREPARATION_REQUIRED', $response->getStatus());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('TCCC', $response->getType());
+        $this->assertEquals('10.4', $response->getVersion());
+        $this->assertEquals('Certifuncation', $response->getExamLocation());
+        $this->assertEquals('PASSED', $response->getExamTestResult());
+        $this->assertEquals('PRESENCE', $response->getAuditType());
+        $this->assertEquals('PREPARATION_REQUIRED', $response->getStatus());
     }
 
     public function testGetCertificationList(): void
@@ -81,13 +81,13 @@ class ResourceApiTest extends AbstractApiTestCase
         ]);
         $api = new ResourceApi($this->getClient($handler));
         $response = $api->getCertificationList(['00000000-0000-0000-0000-000000000000']);
-        self::assertCount(1, $response);
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response[0]->getUuid());
-        self::assertEquals('TCCC', $response[0]->getType());
-        self::assertEquals('10.4', $response[0]->getVersion());
-        self::assertEquals('Certifuncation', $response[0]->getExamLocation());
-        self::assertEquals('PASSED', $response[0]->getExamTestResult());
-        self::assertEquals('PRESENCE', $response[0]->getAuditType());
-        self::assertEquals('PREPARATION_REQUIRED', $response[0]->getStatus());
+        $this->assertCount(1, $response);
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response[0]->getUuid());
+        $this->assertEquals('TCCC', $response[0]->getType());
+        $this->assertEquals('10.4', $response[0]->getVersion());
+        $this->assertEquals('Certifuncation', $response[0]->getExamLocation());
+        $this->assertEquals('PASSED', $response[0]->getExamTestResult());
+        $this->assertEquals('PRESENCE', $response[0]->getAuditType());
+        $this->assertEquals('PREPARATION_REQUIRED', $response[0]->getStatus());
     }
 }

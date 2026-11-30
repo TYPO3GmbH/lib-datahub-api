@@ -20,43 +20,43 @@ class OrderFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = OrderFactory::fromArray($data);
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['orderNumber'], $entity->getOrderNumber());
-        self::assertSame($data['orderType'] ?? null, $entity->getOrderType());
-        self::assertEquals($data['payload'], $entity->getPayload());
-        self::assertEquals((new \DateTime('2020-01-10T00:00:00+00:00'))->getTimestamp(), $entity->getCreatedAt()->getTimestamp());
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['orderNumber'], $entity->getOrderNumber());
+        $this->assertSame($data['orderType'] ?? null, $entity->getOrderType());
+        $this->assertEquals($data['payload'], $entity->getPayload());
+        $this->assertEquals((new \DateTime('2020-01-10T00:00:00+00:00'))->getTimestamp(), $entity->getCreatedAt()->getTimestamp());
         if (!empty($data['invoices'])) {
             $invoice = $entity->getInvoices()[0];
-            self::assertEquals($data['invoices'][0]['uuid'], $invoice->getUuid());
-            self::assertEquals($data['invoices'][0]['identifier'], $invoice->getIdentifier());
-            self::assertEquals($data['invoices'][0]['documentType'], $invoice->getDocumentType());
-            self::assertEquals($data['invoices'][0]['link'], $invoice->getLink());
-            self::assertEquals($data['invoices'][0]['title'], $invoice->getTitle());
-            self::assertEquals((new \DateTime($data['invoices'][0]['date']))->getTimestamp(), $invoice->getDate()->getTimestamp());
+            $this->assertEquals($data['invoices'][0]['uuid'], $invoice->getUuid());
+            $this->assertEquals($data['invoices'][0]['identifier'], $invoice->getIdentifier());
+            $this->assertEquals($data['invoices'][0]['documentType'], $invoice->getDocumentType());
+            $this->assertEquals($data['invoices'][0]['link'], $invoice->getLink());
+            $this->assertEquals($data['invoices'][0]['title'], $invoice->getTitle());
+            $this->assertEquals((new \DateTime($data['invoices'][0]['date']))->getTimestamp(), $invoice->getDate()->getTimestamp());
 
             $creditNote = $entity->getInvoices()[1];
-            self::assertEquals($data['invoices'][1]['uuid'], $creditNote->getUuid());
-            self::assertEquals($data['invoices'][1]['identifier'], $creditNote->getIdentifier());
-            self::assertEquals($data['invoices'][1]['documentType'], $creditNote->getDocumentType());
-            self::assertEquals($data['invoices'][1]['link'], $creditNote->getLink());
-            self::assertEquals($data['invoices'][1]['title'], $creditNote->getTitle());
-            self::assertEquals((new \DateTime($data['invoices'][1]['date']))->getTimestamp(), $creditNote->getDate()->getTimestamp());
+            $this->assertEquals($data['invoices'][1]['uuid'], $creditNote->getUuid());
+            $this->assertEquals($data['invoices'][1]['identifier'], $creditNote->getIdentifier());
+            $this->assertEquals($data['invoices'][1]['documentType'], $creditNote->getDocumentType());
+            $this->assertEquals($data['invoices'][1]['link'], $creditNote->getLink());
+            $this->assertEquals($data['invoices'][1]['title'], $creditNote->getTitle());
+            $this->assertEquals((new \DateTime($data['invoices'][1]['date']))->getTimestamp(), $creditNote->getDate()->getTimestamp());
 
             $documentWithOutType = $entity->getInvoices()[2];
-            self::assertEquals($data['invoices'][2]['uuid'], $documentWithOutType->getUuid());
-            self::assertEquals($data['invoices'][2]['identifier'], $documentWithOutType->getIdentifier());
-            self::assertEquals('invoice', $invoice->getDocumentType());
-            self::assertEquals($data['invoices'][2]['link'], $documentWithOutType->getLink());
-            self::assertEquals($data['invoices'][2]['title'], $documentWithOutType->getTitle());
-            self::assertEquals((new \DateTime($data['invoices'][2]['date']))->getTimestamp(), $documentWithOutType->getDate()->getTimestamp());
+            $this->assertEquals($data['invoices'][2]['uuid'], $documentWithOutType->getUuid());
+            $this->assertEquals($data['invoices'][2]['identifier'], $documentWithOutType->getIdentifier());
+            $this->assertEquals('invoice', $invoice->getDocumentType());
+            $this->assertEquals($data['invoices'][2]['link'], $documentWithOutType->getLink());
+            $this->assertEquals($data['invoices'][2]['title'], $documentWithOutType->getTitle());
+            $this->assertEquals((new \DateTime($data['invoices'][2]['date']))->getTimestamp(), $documentWithOutType->getDate()->getTimestamp());
 
             $documentWithEmptyType = $entity->getInvoices()[3];
-            self::assertEquals($data['invoices'][3]['uuid'], $documentWithEmptyType->getUuid());
-            self::assertEquals($data['invoices'][3]['identifier'], $documentWithEmptyType->getIdentifier());
-            self::assertEquals('invoice', $invoice->getDocumentType());
-            self::assertEquals($data['invoices'][3]['link'], $documentWithEmptyType->getLink());
-            self::assertEquals($data['invoices'][3]['title'], $documentWithEmptyType->getTitle());
-            self::assertEquals((new \DateTime($data['invoices'][3]['date']))->getTimestamp(), $documentWithEmptyType->getDate()->getTimestamp());
+            $this->assertEquals($data['invoices'][3]['uuid'], $documentWithEmptyType->getUuid());
+            $this->assertEquals($data['invoices'][3]['identifier'], $documentWithEmptyType->getIdentifier());
+            $this->assertEquals('invoice', $invoice->getDocumentType());
+            $this->assertEquals($data['invoices'][3]['link'], $documentWithEmptyType->getLink());
+            $this->assertEquals($data['invoices'][3]['title'], $documentWithEmptyType->getTitle());
+            $this->assertEquals((new \DateTime($data['invoices'][3]['date']))->getTimestamp(), $documentWithEmptyType->getDate()->getTimestamp());
         }
     }
 

@@ -16,11 +16,8 @@ use T3G\DatahubApiLibrary\Client\DataHubClient;
 
 abstract class AbstractApi
 {
-    protected DataHubClient $client;
-
-    public function __construct(DataHubClient $client)
+    public function __construct(protected DataHubClient $client)
     {
-        $this->client = $client;
     }
 
     public function getDatahubClient(): DataHubClient

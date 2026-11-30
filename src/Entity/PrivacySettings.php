@@ -56,7 +56,7 @@ class PrivacySettings implements \JsonSerializable
 
         $scope = $this->getScope($scopeIdentifier);
 
-        return null !== $scope ? $scope->getProperty($property) : null;
+        return $scope?->getProperty($property);
     }
 
     /**

@@ -29,7 +29,7 @@ class EltsPlanFactory extends AbstractFactory
     {
         $arrayResponse = self::responseToArray($response);
         $data = array_map(
-            static fn (array $eltsPlanData) => self::fromArray($eltsPlanData),
+            self::fromArray(...),
             $arrayResponse['entities']
         );
 

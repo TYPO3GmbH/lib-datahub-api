@@ -23,7 +23,7 @@ class OfferListFactory extends AbstractFactory
     {
         $arrayResponse = self::responseToArray($response);
         $data = array_map(
-            static fn (array $offerData) => self::fromArray($offerData),
+            self::fromArray(...),
             $arrayResponse['entities']
         );
 

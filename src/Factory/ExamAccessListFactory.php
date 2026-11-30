@@ -26,8 +26,6 @@ class ExamAccessListFactory extends AbstractFactory
      */
     public static function fromArray(array $list): array
     {
-        return array_map(static function (array $data): ExamAccess {
-            return ExamAccessFactory::fromArray($data);
-        }, $list['entities']);
+        return array_map(ExamAccessFactory::fromArray(...), $list['entities']);
     }
 }

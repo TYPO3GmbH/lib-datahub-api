@@ -47,9 +47,9 @@ class ApiErrorTest extends AbstractApiTestCase
         ]);
         $api = new CompanyApi($this->getClient($handler));
         $response = $api->confirmEmployeeInvitation('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('oelie-boelie', $response->getUser()->getUsername());
-        self::assertEquals('oelie@boelie.nl', $response->getUser()->getPrimaryEmail());
-        self::assertEquals('EMPLOYEE', $response->getRole());
+        $this->assertEquals('oelie-boelie', $response->getUser()->getUsername());
+        $this->assertEquals('oelie@boelie.nl', $response->getUser()->getPrimaryEmail());
+        $this->assertEquals('EMPLOYEE', $response->getRole());
 
         $this->expectException(InvalidUuidException::class);
         $api->confirmEmployeeInvitation('not-a-uuid');

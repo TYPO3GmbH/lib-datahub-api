@@ -22,17 +22,17 @@ class PrivacySettingsFactoryTest extends TestCase
         $privacySettings = PrivacySettingsFactory::fromArray($data);
         $publicProfileScope = $privacySettings->getScope('public-profile');
 
-        self::assertSame($expectations['public-profile']['firstName'], $publicProfileScope->getProperty('firstName'));
-        self::assertSame($expectations['public-profile']['lastName'], $publicProfileScope->getProperty('lastName'));
-        self::assertSame($expectations['public-profile']['title'], $publicProfileScope->getProperty('title'));
-        self::assertSame($expectations['public-profile']['email'], $publicProfileScope->getProperty('email'));
-        self::assertSame($expectations['public-profile']['slackId'], $publicProfileScope->getProperty('slackId'));
-        self::assertSame($expectations['public-profile']['discordId'], $publicProfileScope->getProperty('discordId'));
-        self::assertSame($expectations['public-profile']['bio'], $publicProfileScope->getProperty('bio'));
-        self::assertSame($expectations['public-profile']['avatar'], $publicProfileScope->getProperty('avatar'));
-        self::assertSame($expectations['public-profile']['links'], $publicProfileScope->getProperty('links'));
-        self::assertSame($expectations['public-profile']['certifications'], $publicProfileScope->getProperty('certifications'));
-        self::assertSame($expectations['public-profile']['membership'], $publicProfileScope->getProperty('membership'));
+        $this->assertSame($expectations['public-profile']['firstName'], $publicProfileScope->getProperty('firstName'));
+        $this->assertSame($expectations['public-profile']['lastName'], $publicProfileScope->getProperty('lastName'));
+        $this->assertSame($expectations['public-profile']['title'], $publicProfileScope->getProperty('title'));
+        $this->assertSame($expectations['public-profile']['email'], $publicProfileScope->getProperty('email'));
+        $this->assertSame($expectations['public-profile']['slackId'], $publicProfileScope->getProperty('slackId'));
+        $this->assertSame($expectations['public-profile']['discordId'], $publicProfileScope->getProperty('discordId'));
+        $this->assertSame($expectations['public-profile']['bio'], $publicProfileScope->getProperty('bio'));
+        $this->assertSame($expectations['public-profile']['avatar'], $publicProfileScope->getProperty('avatar'));
+        $this->assertSame($expectations['public-profile']['links'], $publicProfileScope->getProperty('links'));
+        $this->assertSame($expectations['public-profile']['certifications'], $publicProfileScope->getProperty('certifications'));
+        $this->assertSame($expectations['public-profile']['membership'], $publicProfileScope->getProperty('membership'));
     }
 
     public static function factoryDataProvider(): array

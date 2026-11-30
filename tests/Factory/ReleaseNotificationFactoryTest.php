@@ -20,9 +20,9 @@ class ReleaseNotificationFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = ReleaseNotificationFactory::fromArray($data);
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['name'], $entity->getName());
-        self::assertEquals($data['email'], $entity->getEmail());
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['name'], $entity->getName());
+        $this->assertEquals($data['email'], $entity->getEmail());
     }
 
     public static function factoryDataProvider(): array

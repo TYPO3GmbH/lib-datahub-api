@@ -31,9 +31,9 @@ class TechnicalContactApiTest extends AbstractApiTestCase
         $response = (new TechnicalContactApi($this->getClient($handler)))
             ->createTechnicalContact($technicalContact);
 
-        self::assertEquals($technicalContact->firstName, $response->getFirstName());
-        self::assertEquals($technicalContact->lastName, $response->getLastName());
-        self::assertEquals($technicalContact->email, $response->getEmail());
+        $this->assertEquals($technicalContact->firstName, $response->getFirstName());
+        $this->assertEquals($technicalContact->lastName, $response->getLastName());
+        $this->assertEquals($technicalContact->email, $response->getEmail());
     }
 
     public function testGetTechnicalContact(): void
@@ -46,11 +46,11 @@ class TechnicalContactApiTest extends AbstractApiTestCase
         $response = (new TechnicalContactApi($this->getClient($handler)))
             ->getTechnicalContact('d209090d-be9e-4034-82e8-7a7ebb5b776c');
 
-        self::assertEquals($technicalContact->getUuid(), $response->getUuid());
-        self::assertEquals($technicalContact->getFirstName(), $response->getFirstName());
-        self::assertEquals($technicalContact->getLastName(), $response->getLastName());
-        self::assertEquals($technicalContact->getEmail(), $response->getEmail());
-        self::assertEquals($technicalContact->getAccepted(), $response->getAccepted());
+        $this->assertEquals($technicalContact->getUuid(), $response->getUuid());
+        $this->assertEquals($technicalContact->getFirstName(), $response->getFirstName());
+        $this->assertEquals($technicalContact->getLastName(), $response->getLastName());
+        $this->assertEquals($technicalContact->getEmail(), $response->getEmail());
+        $this->assertEquals($technicalContact->getAccepted(), $response->getAccepted());
     }
 
     public function testConfirmTechnicalContact(): void
@@ -63,10 +63,10 @@ class TechnicalContactApiTest extends AbstractApiTestCase
         $response = (new TechnicalContactApi($this->getClient($handler)))
             ->confirmTechnicalContact('d209090d-be9e-4034-82e8-7a7ebb5b776c');
 
-        self::assertEquals('d209090d-be9e-4034-82e8-7a7ebb5b776c', $response->getUuid());
-        self::assertEquals($technicalContact->getFirstName(), $response->getFirstName());
-        self::assertEquals($technicalContact->getLastName(), $response->getLastName());
-        self::assertEquals($technicalContact->getEmail(), $response->getEmail());
+        $this->assertEquals('d209090d-be9e-4034-82e8-7a7ebb5b776c', $response->getUuid());
+        $this->assertEquals($technicalContact->getFirstName(), $response->getFirstName());
+        $this->assertEquals($technicalContact->getLastName(), $response->getLastName());
+        $this->assertEquals($technicalContact->getEmail(), $response->getEmail());
     }
 
     public function testDeleteTechnicalContact(): void
@@ -83,7 +83,7 @@ class TechnicalContactApiTest extends AbstractApiTestCase
             $anExceptionWasThrown = true;
         }
 
-        self::assertFalse($anExceptionWasThrown);
+        $this->assertFalse($anExceptionWasThrown);
     }
 
     private function getTestTechnicalContactForGet(): TechnicalContact

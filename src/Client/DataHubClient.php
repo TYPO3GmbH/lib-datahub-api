@@ -25,31 +25,11 @@ use T3G\DatahubApiLibrary\Utility\JsonUtility;
 
 class DataHubClient
 {
-    private ClientInterface $httpClient;
-    private RequestFactoryInterface $requestFactory;
-
     /**
-     * @var TokenServiceInterface|string|null
+     * @param TokenServiceInterface|string|null $token
      */
-    private $token;
-    private string $baseUri;
-    private ?LoggerInterface $logger;
-
-    /**
-     * @param TokenServiceInterface|string $token
-     */
-    public function __construct(
-        ClientInterface $httpClient,
-        RequestFactoryInterface $requestFactory,
-        $token = null,
-        string $baseUri = 'https://datahub.typo3.com/api',
-        ?LoggerInterface $logger = null
-    ) {
-        $this->httpClient = $httpClient;
-        $this->requestFactory = $requestFactory;
-        $this->token = $token;
-        $this->baseUri = $baseUri;
-        $this->logger = $logger;
+    public function __construct(private ClientInterface $httpClient, private readonly RequestFactoryInterface $requestFactory, private $token = null, private readonly string $baseUri = 'https://datahub.typo3.com/api', private readonly ?LoggerInterface $logger = null)
+    {
     }
 
     /**
@@ -124,9 +104,7 @@ class DataHubClient
      */
     private function substrArray(string $needle, array $haystack, bool $caseInsensitive = false): array
     {
-        return array_filter($haystack, static function ($item) use ($needle, $caseInsensitive) {
-            return false !== ($caseInsensitive ? stripos($item, $needle) : strpos($item, $needle));
-        });
+        return array_filter($haystack, static fn ($item) => false !== ($caseInsensitive ? stripos($item, $needle) : strpos($item, $needle)));
     }
 
     /**

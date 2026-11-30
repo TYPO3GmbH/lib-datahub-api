@@ -23,9 +23,9 @@ class LinkApiTest extends AbstractApiTestCase
         ]);
         $api = new LinkApi($this->getClient($handler));
         $response = $api->getLink('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('github', $response->getType());
-        self::assertEquals('oelie-boelie', $response->getValue());
-        self::assertEquals('false', $response->isHighlight());
+        $this->assertEquals('github', $response->getType());
+        $this->assertEquals('oelie-boelie', $response->getValue());
+        $this->assertEquals('false', $response->isHighlight());
     }
 
     public function testCreateLink(): void
@@ -35,9 +35,9 @@ class LinkApiTest extends AbstractApiTestCase
         ]);
         $api = new LinkApi($this->getClient($handler));
         $response = $api->createLink('oelie-boelie', $this->getTestLink());
-        self::assertEquals('github', $response->getType());
-        self::assertEquals('oelie-boelie', $response->getValue());
-        self::assertTrue($response->isHighlight());
+        $this->assertEquals('github', $response->getType());
+        $this->assertEquals('oelie-boelie', $response->getValue());
+        $this->assertTrue($response->isHighlight());
     }
 
     public function testUpdateLink(): void
@@ -47,9 +47,9 @@ class LinkApiTest extends AbstractApiTestCase
         ]);
         $api = new LinkApi($this->getClient($handler));
         $response = $api->updateLink('00000000-0000-0000-0000-000000000000', $this->getTestLink());
-        self::assertEquals('github', $response->getType());
-        self::assertEquals('oelie-boelie', $response->getValue());
-        self::assertTrue($response->isHighlight());
+        $this->assertEquals('github', $response->getType());
+        $this->assertEquals('oelie-boelie', $response->getValue());
+        $this->assertTrue($response->isHighlight());
     }
 
     public function testDeleteLink(): void
@@ -64,7 +64,7 @@ class LinkApiTest extends AbstractApiTestCase
         } catch (\Exception) {
             $anExceptionWasThrown = true;
         }
-        self::assertFalse($anExceptionWasThrown);
+        $this->assertFalse($anExceptionWasThrown);
     }
 
     private function getTestLink(): Link

@@ -27,10 +27,10 @@ class EltsGitPublicKeyApiTest extends AbstractApiTestCase
         $eltsGitPublicKey->setPublicKey('ssh-rsa AAAAA....');
         $response = (new EltsGitPublicTokenApi($this->getClient($handler)))->createEltsGitPublicKey('oelie-boelie', $eltsGitPublicKey);
 
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('Test Key', $response->getName());
-        self::assertEquals('7.6', $response->getEltsVersion());
-        self::assertEquals('ssh-rsa AAAAA....', $response->getPublicKey());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('Test Key', $response->getName());
+        $this->assertEquals('7.6', $response->getEltsVersion());
+        $this->assertEquals('ssh-rsa AAAAA....', $response->getPublicKey());
     }
 
     public function testGetGitPublicKeyToken(): void
@@ -40,9 +40,9 @@ class EltsGitPublicKeyApiTest extends AbstractApiTestCase
         ]);
         $response = (new EltsGitPublicTokenApi($this->getClient($handler)))->getEltsGitPublicKey('00000000-0000-0000-0000-000000000000');
 
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('Test Key', $response->getName());
-        self::assertEquals('7.6', $response->getEltsVersion());
-        self::assertEquals('ssh-rsa AAAAA....', $response->getPublicKey());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('Test Key', $response->getName());
+        $this->assertEquals('7.6', $response->getEltsVersion());
+        $this->assertEquals('ssh-rsa AAAAA....', $response->getPublicKey());
     }
 }

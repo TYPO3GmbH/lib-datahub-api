@@ -23,10 +23,10 @@ class ContentApiTest extends AbstractApiTestCase
         ]);
         $api = new ContentApi($this->getClient($handler));
         $response = $api->getDocument('test-document');
-        self::assertEquals('<h1>Hello World!</h1>', $response->getContent());
-        self::assertEquals('html', $response->getFormat());
-        self::assertEquals('test-document', $response->getIdentifier());
-        self::assertEquals('1.0.0', $response->getVersion());
+        $this->assertEquals('<h1>Hello World!</h1>', $response->getContent());
+        $this->assertEquals('html', $response->getFormat());
+        $this->assertEquals('test-document', $response->getIdentifier());
+        $this->assertEquals('1.0.0', $response->getVersion());
     }
 
     public function testGetFAQ(): void
@@ -36,25 +36,25 @@ class ContentApiTest extends AbstractApiTestCase
         ]);
         $api = new ContentApi($this->getClient($handler));
         $response = $api->getFAQ('test-faq');
-        self::assertEquals('json', $response->getFormat());
-        self::assertEquals('test-faq', $response->getIdentifier());
-        self::assertEquals('latest', $response->getVersion());
+        $this->assertEquals('json', $response->getFormat());
+        $this->assertEquals('test-faq', $response->getIdentifier());
+        $this->assertEquals('latest', $response->getVersion());
         $content = $response->getContent();
         $contentData = JsonUtility::decode($content);
-        self::assertEquals('ELTS', $contentData['label']);
-        self::assertEquals('elts', $contentData['identifier']);
-        self::assertEquals('actions-shield', $contentData['icon']);
-        self::assertEquals('Test with ELTS', $contentData['description']);
-        self::assertCount(1, $contentData['sections']);
-        self::assertEquals('Common', $contentData['sections'][0]['label']);
-        self::assertEquals('common', $contentData['sections'][0]['identifier']);
-        self::assertCount(1, $contentData['sections'][0]['questions']);
-        self::assertEquals('What??', $contentData['sections'][0]['questions'][0]['label']);
-        self::assertEquals('what', $contentData['sections'][0]['questions'][0]['identifier']);
-        self::assertCount(1, $contentData['sections'][0]['questions'][0]['blocks']);
-        self::assertEquals('<p>Whaaaat?</p>', $contentData['sections'][0]['questions'][0]['blocks'][0]['description']);
-        self::assertNull($contentData['sections'][0]['questions'][0]['blocks'][0]['image_url']);
-        self::assertEquals('left', $contentData['sections'][0]['questions'][0]['blocks'][0]['image_position']);
+        $this->assertEquals('ELTS', $contentData['label']);
+        $this->assertEquals('elts', $contentData['identifier']);
+        $this->assertEquals('actions-shield', $contentData['icon']);
+        $this->assertEquals('Test with ELTS', $contentData['description']);
+        $this->assertCount(1, $contentData['sections']);
+        $this->assertEquals('Common', $contentData['sections'][0]['label']);
+        $this->assertEquals('common', $contentData['sections'][0]['identifier']);
+        $this->assertCount(1, $contentData['sections'][0]['questions']);
+        $this->assertEquals('What??', $contentData['sections'][0]['questions'][0]['label']);
+        $this->assertEquals('what', $contentData['sections'][0]['questions'][0]['identifier']);
+        $this->assertCount(1, $contentData['sections'][0]['questions'][0]['blocks']);
+        $this->assertEquals('<p>Whaaaat?</p>', $contentData['sections'][0]['questions'][0]['blocks'][0]['description']);
+        $this->assertNull($contentData['sections'][0]['questions'][0]['blocks'][0]['image_url']);
+        $this->assertEquals('left', $contentData['sections'][0]['questions'][0]['blocks'][0]['image_position']);
     }
 
     public function testGetDirectory(): void
@@ -64,8 +64,8 @@ class ContentApiTest extends AbstractApiTestCase
         ]);
         $api = new ContentApi($this->getClient($handler));
         $response = $api->getDirectory('foo', 'task/bar');
-        self::assertIsArray($response);
-        self::assertCount(1, array_filter($response, static fn ($item) => 'dir' === $item['type']));
-        self::assertCount(5, array_filter($response, static fn ($item) => 'file' === $item['type']));
+        $this->assertIsArray($response);
+        $this->assertCount(1, array_filter($response, static fn ($item) => 'dir' === $item['type']));
+        $this->assertCount(5, array_filter($response, static fn ($item) => 'file' === $item['type']));
     }
 }

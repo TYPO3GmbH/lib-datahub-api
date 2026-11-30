@@ -23,35 +23,35 @@ class EltsPlanFactoryTest extends TestCase
     {
         $entity = EltsPlanFactory::fromArray($data);
 
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['version'], $entity->getVersion());
-        self::assertEquals($data['type'], $entity->getType());
-        self::assertEquals($data['runtimes'][0]['runtime'], $entity->getRuntimes()[0]->getRuntime());
-        self::assertEquals($data['owner'], $entity->getOwner());
-        self::assertEquals($data['ownerData'], $entity->getOwnerData());
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['version'], $entity->getVersion());
+        $this->assertEquals($data['type'], $entity->getType());
+        $this->assertEquals($data['runtimes'][0]['runtime'], $entity->getRuntimes()[0]->getRuntime());
+        $this->assertEquals($data['owner'], $entity->getOwner());
+        $this->assertEquals($data['ownerData'], $entity->getOwnerData());
         $data['validFrom'] ??= null;
-        self::assertEquals($data['validFrom'] ? new \DateTime($data['validFrom']) : null, $entity->getValidFrom());
+        $this->assertEquals($data['validFrom'] ? new \DateTime($data['validFrom']) : null, $entity->getValidFrom());
         $data['validTo'] ??= null;
-        self::assertEquals($data['validTo'] ? new \DateTime($data['validTo']) : null, $entity->getValidTo());
+        $this->assertEquals($data['validTo'] ? new \DateTime($data['validTo']) : null, $entity->getValidTo());
         $instanceCount = 0;
         if (isset($data['instances'])) {
             $instanceCount = count($data['instances']);
         }
-        self::assertEquals($data['title'] ?? EltsPlanType::getName($data['type']), $entity->getTitle());
-        self::assertCount($instanceCount, $entity->getInstances());
+        $this->assertEquals($data['title'] ?? EltsPlanType::getName($data['type']), $entity->getTitle());
+        $this->assertCount($instanceCount, $entity->getInstances());
 
         $releaseNotificationsCount = 0;
         if (isset($data['releaseNotifications'])) {
             $releaseNotificationsCount = count($data['releaseNotifications']);
         }
-        self::assertCount($releaseNotificationsCount, $entity->getReleaseNotifications());
+        $this->assertCount($releaseNotificationsCount, $entity->getReleaseNotifications());
 
         $technicalContactsCount = 0;
         if (isset($data['technicalContacts'])) {
             $technicalContactsCount = count($data['technicalContacts']);
         }
-        self::assertCount($technicalContactsCount, $entity->getTechnicalContacts());
-        self::assertEquals($data['licenses'] ?? 0, $entity->getLicenses());
+        $this->assertCount($technicalContactsCount, $entity->getTechnicalContacts());
+        $this->assertEquals($data['licenses'] ?? 0, $entity->getLicenses());
     }
 
     public static function factoryDataProvider(): array

@@ -20,14 +20,14 @@ class OfferFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = OfferFactory::fromArray($data);
-        self::assertSame($data['uuid'], $entity->getUuid());
-        self::assertSame($data['createdAt'], $entity->getCreatedAt()->format(\DateTimeInterface::ATOM));
-        self::assertSame($data['validUntil'], $entity->getValidUntil()->format(\DateTimeInterface::ATOM));
-        self::assertSame($data['payload'], $entity->getPayload());
-        self::assertSame($data['offerNumber'], $entity->getOfferNumber());
-        self::assertSame($data['cartIdentifier'], $entity->getCartIdentifier());
-        self::assertSame($data['total'], $entity->getTotal());
-        self::assertSame($data['scope'] ?? null, $entity->getScope());
+        $this->assertSame($data['uuid'], $entity->getUuid());
+        $this->assertSame($data['createdAt'], $entity->getCreatedAt()->format(\DateTimeInterface::ATOM));
+        $this->assertSame($data['validUntil'], $entity->getValidUntil()->format(\DateTimeInterface::ATOM));
+        $this->assertSame($data['payload'], $entity->getPayload());
+        $this->assertSame($data['offerNumber'], $entity->getOfferNumber());
+        $this->assertSame($data['cartIdentifier'], $entity->getCartIdentifier());
+        $this->assertSame($data['total'], $entity->getTotal());
+        $this->assertSame($data['scope'] ?? null, $entity->getScope());
     }
 
     public static function factoryDataProvider(): array

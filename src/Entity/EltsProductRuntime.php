@@ -19,7 +19,7 @@ class EltsProductRuntime
     /**
      * @var string[]|null
      */
-    private ?array $externalProductIds;
+    private ?array $externalProductIds = null;
 
     public function getIdentifier(): string
     {

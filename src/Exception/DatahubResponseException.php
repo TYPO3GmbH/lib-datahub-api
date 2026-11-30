@@ -23,10 +23,9 @@ class DatahubResponseException extends \Exception
     ];
 
     private const DEFAULT = 'Something went wrong, please try again in a few minutes';
-    private RequestInterface $request;
-    private ResponseInterface $response;
+    private readonly ResponseInterface $response;
 
-    public function __construct(RequestInterface $request, ResponseInterface $response, ?\Throwable $previous = null)
+    public function __construct(private readonly RequestInterface $request, ResponseInterface $response, ?\Throwable $previous = null)
     {
         $message = self::MESSAGES[$response->getStatusCode()] ?? self::DEFAULT;
         try {
@@ -37,12 +36,11 @@ class DatahubResponseException extends \Exception
                     $message = $errorString;
                 }
             }
-        } catch (\JsonException $e) {
+        } catch (\JsonException) {
             $message = 'Response contained invalid JSON';
         }
 
         parent::__construct($message, $response->getStatusCode(), $previous);
-        $this->request = $request;
         $this->response = $response;
     }
 

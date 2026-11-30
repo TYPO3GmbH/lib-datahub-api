@@ -28,8 +28,8 @@ class DatahubResponseExceptionTestCase extends AbstractApiTestCase
             $api = new PendingRegistrationApi($this->getClient($handler));
             $api->getPendingRegistrations();
         } catch (DatahubResponseException $e) {
-            self::assertInstanceOf(ResponseInterface::class, $e->getResponse());
-            self::assertInstanceOf(RequestInterface::class, $e->getRequest());
+            $this->assertInstanceOf(ResponseInterface::class, $e->getResponse());
+            $this->assertInstanceOf(RequestInterface::class, $e->getRequest());
         }
     }
 }

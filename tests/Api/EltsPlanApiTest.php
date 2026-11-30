@@ -34,15 +34,15 @@ class EltsPlanApiTest extends AbstractApiTestCase
         $response = (new EltsPlanApi($this->getClient($handler)))
             ->createEltsPlanForUser('oelie-boelie', $eltsPlan);
 
-        self::assertEquals($eltsPlan->version, $response->getVersion());
-        self::assertEquals($eltsPlan->type, $response->getType());
-        self::assertEquals($eltsPlan->runtime, $response->getRuntimes()[0]->getRuntime());
-        self::assertEquals($eltsPlan->orderNumber, $response->getOrder()->getOrderNumber());
-        self::assertCount(1, $response->getRuntimes());
-        self::assertSame($response->getRuntimes()[0]->getRuntime(), $eltsPlan->runtime);
-        self::assertSame($response->getRuntimes()[0]->getOrder()->getOrderNumber(), $eltsPlan->orderNumber);
-        self::assertCount(0, $response->getExtendables());
-        self::assertCount(1, $response->getInstances());
+        $this->assertEquals($eltsPlan->version, $response->getVersion());
+        $this->assertEquals($eltsPlan->type, $response->getType());
+        $this->assertEquals($eltsPlan->runtime, $response->getRuntimes()[0]->getRuntime());
+        $this->assertEquals($eltsPlan->orderNumber, $response->getOrder()->getOrderNumber());
+        $this->assertCount(1, $response->getRuntimes());
+        $this->assertSame($response->getRuntimes()[0]->getRuntime(), $eltsPlan->runtime);
+        $this->assertSame($response->getRuntimes()[0]->getOrder()->getOrderNumber(), $eltsPlan->orderNumber);
+        $this->assertCount(0, $response->getExtendables());
+        $this->assertCount(1, $response->getInstances());
     }
 
     public function testCreateEltsPlanForCompany(): void
@@ -55,15 +55,15 @@ class EltsPlanApiTest extends AbstractApiTestCase
         $response = (new EltsPlanApi($this->getClient($handler)))
             ->createEltsPlanForCompany('00000000-0000-0000-0000-000000000000', $eltsPlan);
 
-        self::assertEquals($eltsPlan->version, $response->getVersion());
-        self::assertEquals($eltsPlan->type, $response->getType());
-        self::assertEquals($eltsPlan->runtime, $response->getRuntimes()[0]->getRuntime());
-        self::assertEquals($eltsPlan->orderNumber, $response->getOrder()->getOrderNumber());
-        self::assertCount(1, $response->getRuntimes());
-        self::assertSame($response->getRuntimes()[0]->getRuntime(), $eltsPlan->runtime);
-        self::assertSame($response->getRuntimes()[0]->getOrder()->getOrderNumber(), $eltsPlan->orderNumber);
-        self::assertCount(0, $response->getExtendables());
-        self::assertCount(1, $response->getInstances());
+        $this->assertEquals($eltsPlan->version, $response->getVersion());
+        $this->assertEquals($eltsPlan->type, $response->getType());
+        $this->assertEquals($eltsPlan->runtime, $response->getRuntimes()[0]->getRuntime());
+        $this->assertEquals($eltsPlan->orderNumber, $response->getOrder()->getOrderNumber());
+        $this->assertCount(1, $response->getRuntimes());
+        $this->assertSame($response->getRuntimes()[0]->getRuntime(), $eltsPlan->runtime);
+        $this->assertSame($response->getRuntimes()[0]->getOrder()->getOrderNumber(), $eltsPlan->orderNumber);
+        $this->assertCount(0, $response->getExtendables());
+        $this->assertCount(1, $response->getInstances());
     }
 
     public function testGetEltsPlans(): void
@@ -75,41 +75,41 @@ class EltsPlanApiTest extends AbstractApiTestCase
         $response = (new EltsPlanApi($this->getClient($handler)))->getPlans();
 
         $plans = $response->getData();
-        self::assertCount(2, $plans);
-        self::assertSame('8.7', $plans[0]->getVersion());
-        self::assertSame('agency', $plans[0]->getType());
-        self::assertSame('Agency Plan 8.7 ELTS', $plans[0]->getTitle());
-        self::assertEquals(new \DateTimeImmutable('2021-04-01T00:00:00+00:00'), $plans[0]->getValidFrom());
-        self::assertEquals(new \DateTimeImmutable('2022-03-31T00:00:00+00:00'), $plans[0]->getValidTo());
-        self::assertCount(1, $plans[0]->getRuntimes());
-        self::assertSame($plans[0]->getRuntimes()[0]->getRuntime(), '2-2');
-        self::assertSame($plans[0]->getRuntimes()[0]->getOrder()->getOrderNumber(), $plans[0]->getOrder()->getOrderNumber());
-        self::assertEquals(new \DateTimeImmutable('2021-04-01T00:00:00+00:00'), $plans[0]->getRuntimes()[0]->getValidFrom());
-        self::assertEquals(new \DateTimeImmutable('2022-03-31T00:00:00+00:00'), $plans[0]->getRuntimes()[0]->getValidTo());
-        self::assertCount(1, $plans[0]->getExtendables());
-        self::assertArrayHasKey('3-3', $plans[0]->getExtendables());
-        self::assertCount(2, $plans[0]->getInstances());
-        self::assertSame(0, $plans[0]->getLicenses());
-        self::assertEquals('GELTS234', $plans[0]->getOrder()->getOrderNumber());
-        self::assertCount(2, $plans[0]->getReleaseNotifications());
-        self::assertCount(2, $plans[0]->getTechnicalContacts());
+        $this->assertCount(2, $plans);
+        $this->assertSame('8.7', $plans[0]->getVersion());
+        $this->assertSame('agency', $plans[0]->getType());
+        $this->assertSame('Agency Plan 8.7 ELTS', $plans[0]->getTitle());
+        $this->assertEquals(new \DateTimeImmutable('2021-04-01T00:00:00+00:00'), $plans[0]->getValidFrom());
+        $this->assertEquals(new \DateTimeImmutable('2022-03-31T00:00:00+00:00'), $plans[0]->getValidTo());
+        $this->assertCount(1, $plans[0]->getRuntimes());
+        $this->assertSame($plans[0]->getRuntimes()[0]->getRuntime(), '2-2');
+        $this->assertSame($plans[0]->getRuntimes()[0]->getOrder()->getOrderNumber(), $plans[0]->getOrder()->getOrderNumber());
+        $this->assertEquals(new \DateTimeImmutable('2021-04-01T00:00:00+00:00'), $plans[0]->getRuntimes()[0]->getValidFrom());
+        $this->assertEquals(new \DateTimeImmutable('2022-03-31T00:00:00+00:00'), $plans[0]->getRuntimes()[0]->getValidTo());
+        $this->assertCount(1, $plans[0]->getExtendables());
+        $this->assertArrayHasKey('3-3', $plans[0]->getExtendables());
+        $this->assertCount(2, $plans[0]->getInstances());
+        $this->assertSame(0, $plans[0]->getLicenses());
+        $this->assertEquals('GELTS234', $plans[0]->getOrder()->getOrderNumber());
+        $this->assertCount(2, $plans[0]->getReleaseNotifications());
+        $this->assertCount(2, $plans[0]->getTechnicalContacts());
 
-        self::assertSame('8.7', $plans[1]->getVersion());
-        self::assertSame('pro', $plans[1]->getType());
-        self::assertSame('Pro Plan 8.7 ELTS', $plans[1]->getTitle());
-        self::assertEquals(new \DateTimeImmutable('2021-04-01T00:00:00+00:00'), $plans[1]->getValidFrom());
-        self::assertEquals(new \DateTimeImmutable('2023-03-31T00:00:00+00:00'), $plans[1]->getValidTo());
-        self::assertCount(1, $plans[1]->getRuntimes());
-        self::assertSame($plans[1]->getRuntimes()[0]->getRuntime(), '2-3');
-        self::assertNull($plans[1]->getRuntimes()[0]->getOrder());
-        self::assertEquals(new \DateTimeImmutable('2021-04-01T00:00:00+00:00'), $plans[1]->getRuntimes()[0]->getValidFrom());
-        self::assertEquals(new \DateTimeImmutable('2023-03-31T00:00:00+00:00'), $plans[1]->getRuntimes()[0]->getValidTo());
-        self::assertCount(0, $plans[1]->getExtendables());
-        self::assertCount(0, $plans[1]->getInstances());
-        self::assertSame(5, $plans[1]->getLicenses());
-        self::assertNull($plans[1]->getOrder());
-        self::assertCount(0, $plans[1]->getReleaseNotifications());
-        self::assertCount(0, $plans[1]->getTechnicalContacts());
+        $this->assertSame('8.7', $plans[1]->getVersion());
+        $this->assertSame('pro', $plans[1]->getType());
+        $this->assertSame('Pro Plan 8.7 ELTS', $plans[1]->getTitle());
+        $this->assertEquals(new \DateTimeImmutable('2021-04-01T00:00:00+00:00'), $plans[1]->getValidFrom());
+        $this->assertEquals(new \DateTimeImmutable('2023-03-31T00:00:00+00:00'), $plans[1]->getValidTo());
+        $this->assertCount(1, $plans[1]->getRuntimes());
+        $this->assertSame($plans[1]->getRuntimes()[0]->getRuntime(), '2-3');
+        $this->assertNull($plans[1]->getRuntimes()[0]->getOrder());
+        $this->assertEquals(new \DateTimeImmutable('2021-04-01T00:00:00+00:00'), $plans[1]->getRuntimes()[0]->getValidFrom());
+        $this->assertEquals(new \DateTimeImmutable('2023-03-31T00:00:00+00:00'), $plans[1]->getRuntimes()[0]->getValidTo());
+        $this->assertCount(0, $plans[1]->getExtendables());
+        $this->assertCount(0, $plans[1]->getInstances());
+        $this->assertSame(5, $plans[1]->getLicenses());
+        $this->assertNull($plans[1]->getOrder());
+        $this->assertCount(0, $plans[1]->getReleaseNotifications());
+        $this->assertCount(0, $plans[1]->getTechnicalContacts());
     }
 
     public function testGetEltsPlansExport(): void
@@ -121,26 +121,26 @@ class EltsPlanApiTest extends AbstractApiTestCase
         $response = (new EltsPlanApi($this->getClient($handler)))->getPlans();
 
         $plans = $response->getData();
-        self::assertCount(5, $plans);
-        self::assertSame('8.7', $plans[0]->getVersion());
-        self::assertSame('single', $plans[0]->getType());
-        self::assertSame('Single Plan', $plans[0]->getTitle());
-        self::assertCount(2, $plans[0]->getRuntimes());
-        self::assertSame($plans[0]->getRuntimes()[0]->getRuntime(), '1-1');
-        self::assertSame($plans[0]->getRuntimes()[0]->getOrder()->getOrderNumber(), 'GELTS123');
-        self::assertCount(0, $plans[0]->getReleaseNotifications());
-        self::assertCount(0, $plans[0]->getTechnicalContacts());
+        $this->assertCount(5, $plans);
+        $this->assertSame('8.7', $plans[0]->getVersion());
+        $this->assertSame('single', $plans[0]->getType());
+        $this->assertSame('Single Plan', $plans[0]->getTitle());
+        $this->assertCount(2, $plans[0]->getRuntimes());
+        $this->assertSame($plans[0]->getRuntimes()[0]->getRuntime(), '1-1');
+        $this->assertSame($plans[0]->getRuntimes()[0]->getOrder()->getOrderNumber(), 'GELTS123');
+        $this->assertCount(0, $plans[0]->getReleaseNotifications());
+        $this->assertCount(0, $plans[0]->getTechnicalContacts());
 
-        self::assertSame('8.7', $plans[1]->getVersion());
-        self::assertSame('agency', $plans[1]->getType());
-        self::assertSame('Agency Plan', $plans[1]->getTitle());
-        self::assertCount(1, $plans[1]->getRuntimes());
-        self::assertSame($plans[1]->getRuntimes()[0]->getRuntime(), '2-2');
-        self::assertNotNull($plans[1]->getRuntimes()[0]->getOrder());
-        self::assertCount(0, $plans[1]->getInstances());
-        self::assertNull($plans[1]->getOrder());
-        self::assertCount(0, $plans[1]->getReleaseNotifications());
-        self::assertCount(0, $plans[1]->getTechnicalContacts());
+        $this->assertSame('8.7', $plans[1]->getVersion());
+        $this->assertSame('agency', $plans[1]->getType());
+        $this->assertSame('Agency Plan', $plans[1]->getTitle());
+        $this->assertCount(1, $plans[1]->getRuntimes());
+        $this->assertSame($plans[1]->getRuntimes()[0]->getRuntime(), '2-2');
+        $this->assertNotNull($plans[1]->getRuntimes()[0]->getOrder());
+        $this->assertCount(0, $plans[1]->getInstances());
+        $this->assertNull($plans[1]->getOrder());
+        $this->assertCount(0, $plans[1]->getReleaseNotifications());
+        $this->assertCount(0, $plans[1]->getTechnicalContacts());
     }
 
     public function testGetEltsProducts(): void
@@ -150,14 +150,14 @@ class EltsPlanApiTest extends AbstractApiTestCase
         ]);
         $eltsProducts = (new EltsPlanApi($this->getClient($handler)))->getProducts();
 
-        self::assertCount(1, $eltsProducts);
+        $this->assertCount(1, $eltsProducts);
 
         $firstPlan = $eltsProducts[0];
-        self::assertSame('8.7', $firstPlan->getVersion());
-        self::assertSame('TYPO3GmbH', $firstPlan->getVendor());
-        self::assertSame('elts-8.7-release', $firstPlan->getRepository());
-        self::assertSame('https://support.typo3.com', $firstPlan->getServiceDesk());
-        self::assertCount(6, $firstPlan->getRuntimes());
+        $this->assertSame('8.7', $firstPlan->getVersion());
+        $this->assertSame('TYPO3GmbH', $firstPlan->getVendor());
+        $this->assertSame('elts-8.7-release', $firstPlan->getRepository());
+        $this->assertSame('https://support.typo3.com', $firstPlan->getServiceDesk());
+        $this->assertCount(6, $firstPlan->getRuntimes());
     }
 
     private function getTestEltsPlan(): CreateEltsPlanDto
@@ -184,7 +184,7 @@ class EltsPlanApiTest extends AbstractApiTestCase
             $anExceptionWasThrown = true;
         }
 
-        self::assertFalse($anExceptionWasThrown);
+        $this->assertFalse($anExceptionWasThrown);
     }
 
     public function testProlongPlan(): void
@@ -198,10 +198,10 @@ class EltsPlanApiTest extends AbstractApiTestCase
         ]);
         $response = (new EltsPlanApi($this->getClient($handler)))->prolongPlan($dto);
 
-        self::assertSame('11111111-1111-1111-1111-111111111111', $response->getUuid());
-        self::assertEquals('8.7', $response->getVersion());
-        self::assertEquals('single', $response->getType());
-        self::assertSame('2-2', $response->getRuntimes()[0]->getRuntime());
+        $this->assertSame('11111111-1111-1111-1111-111111111111', $response->getUuid());
+        $this->assertEquals('8.7', $response->getVersion());
+        $this->assertEquals('single', $response->getType());
+        $this->assertSame('2-2', $response->getRuntimes()[0]->getRuntime());
     }
 
     public function testUpdateRuntimePaymentStatus(): void
@@ -220,10 +220,10 @@ class EltsPlanApiTest extends AbstractApiTestCase
 
         (new EltsPlanApi($this->getClient($handlerStack)))->updateRuntimePaymentStatus($dto);
 
-        self::assertCount(1, $container);
+        $this->assertCount(1, $container);
 
         /** @var Request $request */
         $request = reset($container)['request'];
-        self::assertSame($dto->toArray(), JsonUtility::decode((string) $request->getBody()));
+        $this->assertSame($dto->toArray(), JsonUtility::decode((string) $request->getBody()));
     }
 }

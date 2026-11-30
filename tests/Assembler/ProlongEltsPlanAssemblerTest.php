@@ -26,8 +26,8 @@ class ProlongEltsPlanAssemblerTest extends TestCase
         $assembler = new ProlongEltsPlanAssembler();
         $dto = $assembler->create($data)->getDto();
 
-        self::assertSame($data['sourcePlan'], $dto->sourcePlan);
-        self::assertSame($data['runtime'], $dto->runtime);
-        self::assertSame($data['orderNumber'], $dto->orderNumber);
+        $this->assertSame($data['sourcePlan'], $dto->sourcePlan);
+        $this->assertSame($data['runtime'], $dto->runtime);
+        $this->assertSame($data['orderNumber'], $dto->orderNumber);
     }
 }

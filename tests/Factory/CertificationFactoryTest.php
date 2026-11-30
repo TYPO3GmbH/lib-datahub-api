@@ -20,16 +20,16 @@ class CertificationFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = CertificationFactory::fromArray($data);
-        self::assertEquals($data['type'], $entity->getType());
-        self::assertEquals($data['status'], $entity->getStatus());
-        self::assertEquals($data['examLocation'], $entity->getExamLocation());
+        $this->assertEquals($data['type'], $entity->getType());
+        $this->assertEquals($data['status'], $entity->getStatus());
+        $this->assertEquals($data['examLocation'], $entity->getExamLocation());
         if (null !== $data['examDate']) {
-            self::assertEquals($data['examDate'], $entity->getExamDate()->format(\DateTimeInterface::ATOM));
+            $this->assertEquals($data['examDate'], $entity->getExamDate()->format(\DateTimeInterface::ATOM));
         }
         if (null !== $data['proctoringLink']) {
-            self::assertEquals($data['proctoringLink'], $entity->getProctoringLink());
+            $this->assertEquals($data['proctoringLink'], $entity->getProctoringLink());
         }
-        self::assertEquals($data['examUrl'], $entity->getExamUrl());
+        $this->assertEquals($data['examUrl'], $entity->getExamUrl());
     }
 
     public static function factoryDataProvider(): array

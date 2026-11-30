@@ -63,6 +63,11 @@ abstract class AbstractList implements \JsonSerializable, \Countable, \ArrayAcce
 
     public function offsetSet(mixed $offset, mixed $value): void
     {
+        if (null === $offset) {
+            $this->getData()[] = $value;
+
+            return;
+        }
         $this->getData()[$offset] = $value;
     }
 

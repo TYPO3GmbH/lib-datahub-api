@@ -25,28 +25,28 @@ class SubscriptionFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = SubscriptionFactory::fromArray($data);
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['subscriptionIdentifier'], $entity->getSubscriptionIdentifier());
-        self::assertEquals($data['subscriptionType'], $entity->getSubscriptionType());
-        self::assertEquals($data['subscriptionSubType'], $entity->getSubscriptionSubType());
-        self::assertEquals($data['subscriptionStatus'], $entity->getSubscriptionStatus());
-        self::assertEquals($data['validUntil'], $entity->getValidUntil()->format(\DateTimeInterface::ATOM));
-        self::assertEquals($data['cancellationDeadline'], $entity->getCancellationDeadline()->format(\DateTimeInterface::ATOM));
-        self::assertEquals($data['payload'] ?? null, $entity->getPayload());
-        self::assertEquals($data['history'] ?? null, $entity->getHistory());
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['subscriptionIdentifier'], $entity->getSubscriptionIdentifier());
+        $this->assertEquals($data['subscriptionType'], $entity->getSubscriptionType());
+        $this->assertEquals($data['subscriptionSubType'], $entity->getSubscriptionSubType());
+        $this->assertEquals($data['subscriptionStatus'], $entity->getSubscriptionStatus());
+        $this->assertEquals($data['validUntil'], $entity->getValidUntil()->format(\DateTimeInterface::ATOM));
+        $this->assertEquals($data['cancellationDeadline'], $entity->getCancellationDeadline()->format(\DateTimeInterface::ATOM));
+        $this->assertEquals($data['payload'] ?? null, $entity->getPayload());
+        $this->assertEquals($data['history'] ?? null, $entity->getHistory());
 
         if (isset($data['user'])) {
-            self::assertEquals($data['user']['username'], $entity->getUser()->getUsername());
-            self::assertEquals($data['user']['firstName'], $entity->getUser()->getFirstName());
-            self::assertEquals($data['user']['lastName'], $entity->getUser()->getLastName());
-            self::assertSame($data['user']['status'], $entity->getUser()->getStatus());
+            $this->assertEquals($data['user']['username'], $entity->getUser()->getUsername());
+            $this->assertEquals($data['user']['firstName'], $entity->getUser()->getFirstName());
+            $this->assertEquals($data['user']['lastName'], $entity->getUser()->getLastName());
+            $this->assertSame($data['user']['status'], $entity->getUser()->getStatus());
         }
         if (isset($data['company'])) {
-            self::assertEquals($data['company']['uuid'], $entity->getCompany()->getUuid());
-            self::assertEquals($data['company']['title'], $entity->getCompany()->getTitle());
-            self::assertEquals($data['company']['email'], $entity->getCompany()->getEmail());
-            self::assertEquals($data['company']['vatId'], $entity->getCompany()->getVatId());
-            self::assertSame($data['company']['status'], $entity->getCompany()->getStatus());
+            $this->assertEquals($data['company']['uuid'], $entity->getCompany()->getUuid());
+            $this->assertEquals($data['company']['title'], $entity->getCompany()->getTitle());
+            $this->assertEquals($data['company']['email'], $entity->getCompany()->getEmail());
+            $this->assertEquals($data['company']['vatId'], $entity->getCompany()->getVatId());
+            $this->assertSame($data['company']['status'], $entity->getCompany()->getStatus());
         }
     }
 

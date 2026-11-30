@@ -16,30 +16,16 @@ use T3G\DatahubApiLibrary\Enum\TransferableType;
 
 class TransferEntityDto extends AbstractDto
 {
-    /**
-     * @Assert\NotBlank
-     */
     #[Assert\NotBlank]
     public string $source = '';
 
-    /**
-     * @Assert\NotBlank
-     */
     #[Assert\NotBlank]
     public string $target = '';
 
-    /**
-     * @Assert\NotBlank
-     *
-     * @Assert\Choice(callback={"T3G\DatahubApiLibrary\Enum\TransferableType", "getAvailableOptions"})
-     */
     #[Assert\NotBlank]
     #[Assert\Choice(callback: [TransferableType::class, 'getAvailableOptions'])]
     public string $type = '';
 
-    /**
-     * @Assert\NotBlank
-     */
     #[Assert\NotBlank]
     public string $entityDescriber = '';
 }

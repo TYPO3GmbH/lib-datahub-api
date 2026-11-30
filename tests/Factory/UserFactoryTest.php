@@ -22,22 +22,22 @@ class UserFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = UserFactory::fromArray($data);
-        self::assertEquals($data['username'], $entity->getUsername());
-        self::assertEquals($data['firstName'], $entity->getFirstName());
-        self::assertEquals($data['lastName'], $entity->getLastName());
+        $this->assertEquals($data['username'], $entity->getUsername());
+        $this->assertEquals($data['firstName'], $entity->getFirstName());
+        $this->assertEquals($data['lastName'], $entity->getLastName());
         if (isset($data['phone'])) {
-            self::assertEquals($data['phone'], $entity->getPhone());
+            $this->assertEquals($data['phone'], $entity->getPhone());
         }
-        self::assertCount(count($data['addresses'] ?? []), $entity->getAddresses());
-        self::assertCount(count($data['links'] ?? []), $entity->getLinks());
-        self::assertCount(count($data['certifications'] ?? []), $entity->getCertifications());
-        self::assertCount(count($data['approvedDocuments'] ?? []), $entity->getApprovedDocuments());
+        $this->assertCount(count($data['addresses'] ?? []), $entity->getAddresses());
+        $this->assertCount(count($data['links'] ?? []), $entity->getLinks());
+        $this->assertCount(count($data['certifications'] ?? []), $entity->getCertifications());
+        $this->assertCount(count($data['approvedDocuments'] ?? []), $entity->getApprovedDocuments());
         if (!empty($data['membership'])) {
-            self::assertEquals($data['membership']['subscriptionSubType'], $entity->getMembership()->getSubscriptionSubType());
+            $this->assertEquals($data['membership']['subscriptionSubType'], $entity->getMembership()->getSubscriptionSubType());
         }
-        self::assertCount(count($data['subscriptions'] ?? []), $entity->getSubscriptions());
-        self::assertEquals($data['emailAddresses'][0]['email'], $entity->getPrimaryEmail());
-        self::assertSame($data['status'], $entity->getStatus());
+        $this->assertCount(count($data['subscriptions'] ?? []), $entity->getSubscriptions());
+        $this->assertEquals($data['emailAddresses'][0]['email'], $entity->getPrimaryEmail());
+        $this->assertSame($data['status'], $entity->getStatus());
     }
 
     public static function factoryDataProvider(): array

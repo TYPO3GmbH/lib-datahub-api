@@ -28,7 +28,7 @@ class EltsProductListFactory extends AbstractFactory
     {
         $arrayResponse = self::responseToArray($response);
         $data = array_map(
-            static fn (array $eltsInstanceData) => self::fromArray($eltsInstanceData),
+            self::fromArray(...),
             $arrayResponse
         );
 

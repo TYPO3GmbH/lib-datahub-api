@@ -63,7 +63,7 @@ class SubscriptionFilterQueryTest extends TestCase
             $setter = 'set' . ucfirst($inputValue);
             $subscriptionFilterQuery->{$setter}($data);
         }
-        self::assertSame($expectedOutput, $subscriptionFilterQuery->getQueryAsString());
-        self::assertSame($expectedOutput, (string) $subscriptionFilterQuery);
+        $this->assertSame($expectedOutput, $subscriptionFilterQuery->getQueryAsString());
+        $this->assertSame($expectedOutput, (string) $subscriptionFilterQuery);
     }
 }

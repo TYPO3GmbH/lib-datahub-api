@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace T3G\DatahubApiLibrary\Entity;
 
-class ExamAccess implements \JsonSerializable
+class ExamAccess implements \JsonSerializable, \Stringable
 {
     private string $uuid;
     private ?User $user = null;

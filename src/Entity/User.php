@@ -299,9 +299,7 @@ class User implements \JsonSerializable
      */
     public function getAddressesByType(int $type): array
     {
-        return array_values(array_filter($this->getAddresses(), static function (Address $address) use ($type) {
-            return $type === ($address->getType() & $type);
-        }));
+        return array_values(array_filter($this->getAddresses(), static fn (Address $address) => $type === ($address->getType() & $type)));
     }
 
     /**
@@ -477,9 +475,7 @@ class User implements \JsonSerializable
      */
     public function getCertificationsListed(): iterable
     {
-        return new \ArrayIterator(array_filter($this->certifications, static function (Certification $certification) {
-            return in_array($certification->getStatus(), [CertificationStatus::PASSED, CertificationStatus::IN_PRINT], true);
-        }));
+        return new \ArrayIterator(array_filter($this->certifications, static fn (Certification $certification) => in_array($certification->getStatus(), [CertificationStatus::PASSED, CertificationStatus::IN_PRINT], true)));
     }
 
     /**
@@ -487,9 +483,7 @@ class User implements \JsonSerializable
      */
     public function getCertificationsNotListed(): iterable
     {
-        return new \ArrayIterator(array_filter($this->certifications, static function (Certification $certification) {
-            return !in_array($certification->getStatus(), [CertificationStatus::PASSED, CertificationStatus::IN_PRINT], true);
-        }));
+        return new \ArrayIterator(array_filter($this->certifications, static fn (Certification $certification) => !in_array($certification->getStatus(), [CertificationStatus::PASSED, CertificationStatus::IN_PRINT], true)));
     }
 
     /**
@@ -670,9 +664,7 @@ class User implements \JsonSerializable
      */
     public function getInvoiceAddresses(): iterable
     {
-        return new \ArrayIterator(array_values(array_filter($this->addresses, static function (Address $address) {
-            return $address->isInvoiceAddress();
-        })));
+        return new \ArrayIterator(array_values(array_filter($this->addresses, static fn (Address $address) => $address->isInvoiceAddress())));
     }
 
     /**
@@ -680,9 +672,7 @@ class User implements \JsonSerializable
      */
     public function getPostalAddresses(): iterable
     {
-        return new \ArrayIterator(array_values(array_filter($this->addresses, static function (Address $address) {
-            return $address->isPostalAddress();
-        })));
+        return new \ArrayIterator(array_values(array_filter($this->addresses, static fn (Address $address) => $address->isPostalAddress())));
     }
 
     /**
@@ -690,9 +680,7 @@ class User implements \JsonSerializable
      */
     public function getDeliveryAddresses(): iterable
     {
-        return new \ArrayIterator(array_values(array_filter($this->addresses, static function (Address $address) {
-            return $address->isDeliveryAddress();
-        })));
+        return new \ArrayIterator(array_values(array_filter($this->addresses, static fn (Address $address) => $address->isDeliveryAddress())));
     }
 
     /**
@@ -700,9 +688,7 @@ class User implements \JsonSerializable
      */
     public function getLocationAddresses(): iterable
     {
-        return new \ArrayIterator(array_values(array_filter($this->addresses, static function (Address $address) {
-            return $address->isLocationAddress();
-        })));
+        return new \ArrayIterator(array_values(array_filter($this->addresses, static fn (Address $address) => $address->isLocationAddress())));
     }
 
     /**

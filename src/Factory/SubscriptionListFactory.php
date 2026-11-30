@@ -26,8 +26,6 @@ class SubscriptionListFactory extends AbstractFactory
      */
     public static function fromArray(array $list): array
     {
-        return array_map(static function (array $data): Subscription {
-            return SubscriptionFactory::fromArray($data);
-        }, $list['entities']);
+        return array_map(SubscriptionFactory::fromArray(...), $list['entities']);
     }
 }

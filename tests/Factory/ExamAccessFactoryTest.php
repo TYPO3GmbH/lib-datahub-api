@@ -23,30 +23,30 @@ class ExamAccessFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = ExamAccessFactory::fromArray($data);
-        self::assertEquals($data['certificationType'], $entity->getCertificationType());
-        self::assertEquals($data['certificationVersion'], $entity->getCertificationVersion());
-        self::assertEquals($data['status'], $entity->getStatus());
-        self::assertEquals($data['voucher'], $entity->getVoucher());
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals(isset($data['createdAt']) ? new \DateTime($data['createdAt']) : null, $entity->getCreatedAt());
-        self::assertEquals(isset($data['validUntil']) ? new \DateTime($data['validUntil']) : null, $entity->getValidUntil());
+        $this->assertEquals($data['certificationType'], $entity->getCertificationType());
+        $this->assertEquals($data['certificationVersion'], $entity->getCertificationVersion());
+        $this->assertEquals($data['status'], $entity->getStatus());
+        $this->assertEquals($data['voucher'], $entity->getVoucher());
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals(isset($data['createdAt']) ? new \DateTime($data['createdAt']) : null, $entity->getCreatedAt());
+        $this->assertEquals(isset($data['validUntil']) ? new \DateTime($data['validUntil']) : null, $entity->getValidUntil());
 
         if (isset($date['used'])) {
-            self::assertEquals($data['used'], $entity->getUsed());
+            $this->assertEquals($data['used'], $entity->getUsed());
         } else {
-            self::assertFalse($entity->getUsed());
+            $this->assertFalse($entity->getUsed());
         }
 
         if (isset($data['company'])) {
-            self::assertEquals($data['company']['uuid'], $entity->getCompany()->getUuid());
-            self::assertEquals($data['company']['companyType'], $entity->getCompany()->getCompanyType());
-            self::assertEquals($data['company']['title'], $entity->getCompany()->getTitle());
-            self::assertEquals($data['company']['slug'], $entity->getCompany()->getSlug());
+            $this->assertEquals($data['company']['uuid'], $entity->getCompany()->getUuid());
+            $this->assertEquals($data['company']['companyType'], $entity->getCompany()->getCompanyType());
+            $this->assertEquals($data['company']['title'], $entity->getCompany()->getTitle());
+            $this->assertEquals($data['company']['slug'], $entity->getCompany()->getSlug());
         }
         if (isset($data['user'])) {
-            self::assertEquals($data['user']['username'], $entity->getUser()->getUsername());
-            self::assertEquals($data['user']['firstName'], $entity->getUser()->getFirstName());
-            self::assertEquals($data['user']['lastName'], $entity->getUser()->getLastName());
+            $this->assertEquals($data['user']['username'], $entity->getUser()->getUsername());
+            $this->assertEquals($data['user']['firstName'], $entity->getUser()->getFirstName());
+            $this->assertEquals($data['user']['lastName'], $entity->getUser()->getLastName());
         }
     }
 

@@ -33,13 +33,13 @@ class ProductCatalogApiTest extends AbstractApiTestCase
         $products = $this->createApi(200, ['products' => [['product' => ['id' => 'prod_1'], 'prices' => [], 'discountedPrices' => [], 'account' => 'acct_1', 'attributes' => ['comparison' => 'upgrade']]], 'meta' => ['currentMembershipSubscription' => null]])
             ->getProducts(RequestContext::fromCombinedIdentifier('organization:4c3b2a10-0000-0000-0000-000000000000'), CheckoutScope::MEMBERSHIP);
 
-        self::assertSame('prod_1', $products['products'][0]['product']['id']);
-        self::assertSame('upgrade', $products['products'][0]['attributes']['comparison']);
+        $this->assertSame('prod_1', $products['products'][0]['product']['id']);
+        $this->assertSame('upgrade', $products['products'][0]['attributes']['comparison']);
         $request = $this->history[0]['request'];
-        self::assertSame('GET', $request->getMethod());
-        self::assertSame('/api/products/membership', $request->getUri()->getPath());
-        self::assertStringContainsString('context%5Btype%5D=organization', $request->getUri()->getQuery());
-        self::assertStringNotContainsString('legalBody', $request->getUri()->getQuery());
+        $this->assertSame('GET', $request->getMethod());
+        $this->assertSame('/api/products/membership', $request->getUri()->getPath());
+        $this->assertStringContainsString('context%5Btype%5D=organization', $request->getUri()->getQuery());
+        $this->assertStringNotContainsString('legalBody', $request->getUri()->getQuery());
     }
 
     public function testGetProductsSendsLegalBody(): void
@@ -48,8 +48,8 @@ class ProductCatalogApiTest extends AbstractApiTestCase
             ->getProducts(RequestContext::fromCombinedIdentifier('user:max.muster'), CheckoutScope::SIMPLE_PRODUCT, LegalBody::TYPO3_ASSOCIATION);
 
         $request = $this->history[0]['request'];
-        self::assertSame('/api/products/simple_product', $request->getUri()->getPath());
-        self::assertStringContainsString('legalBody=' . LegalBody::TYPO3_ASSOCIATION, $request->getUri()->getQuery());
+        $this->assertSame('/api/products/simple_product', $request->getUri()->getPath());
+        $this->assertStringContainsString('legalBody=' . LegalBody::TYPO3_ASSOCIATION, $request->getUri()->getQuery());
     }
 
     public function testGetProductRequestsTheIdentifier(): void
@@ -57,10 +57,10 @@ class ProductCatalogApiTest extends AbstractApiTestCase
         $product = $this->createApi(200, ['product' => ['id' => 'prod_King'], 'prices' => [], 'discountedPrices' => [], 'account' => 'acct_1', 'attributes' => []])
             ->getProduct(RequestContext::fromCombinedIdentifier('user:max.muster'), CheckoutScope::SIMPLE_PRODUCT, 'king of/the association', LegalBody::TYPO3_COMPANY);
 
-        self::assertSame('prod_King', $product['product']['id']);
+        $this->assertSame('prod_King', $product['product']['id']);
         $request = $this->history[0]['request'];
-        self::assertSame('/api/products/simple_product/king%20of%2Fthe%20association', $request->getUri()->getPath());
-        self::assertStringContainsString('legalBody=' . LegalBody::TYPO3_COMPANY, $request->getUri()->getQuery());
+        $this->assertSame('/api/products/simple_product/king%20of%2Fthe%20association', $request->getUri()->getPath());
+        $this->assertStringContainsString('legalBody=' . LegalBody::TYPO3_COMPANY, $request->getUri()->getQuery());
     }
 
     public function testUnknownProductThrowsException(): void

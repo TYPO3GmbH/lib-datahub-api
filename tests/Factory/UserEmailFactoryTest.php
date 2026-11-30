@@ -20,8 +20,8 @@ class UserEmailFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = UserEmailFactory::fromArray($data);
-        self::assertEquals($data['username'], $entity->getUsername());
-        self::assertEquals($data['email'], $entity->getEmail());
+        $this->assertEquals($data['username'], $entity->getUsername());
+        $this->assertEquals($data['email'], $entity->getEmail());
     }
 
     public static function factoryDataProvider(): array

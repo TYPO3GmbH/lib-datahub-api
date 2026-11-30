@@ -22,10 +22,10 @@ class ApprovedDocumentFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = ApprovedDocumentFactory::fromArray($data);
-        self::assertEquals($data['documentIdentifier'], $entity->getDocumentIdentifier());
-        self::assertEquals($data['documentVersion'], $entity->getDocumentVersion());
-        self::assertEquals($data['approveDate'], $entity->getApproveDate()->format(\DateTimeInterface::ATOM));
-        self::assertEquals($data['user']['username'], $entity->getUser()->getUsername());
+        $this->assertEquals($data['documentIdentifier'], $entity->getDocumentIdentifier());
+        $this->assertEquals($data['documentVersion'], $entity->getDocumentVersion());
+        $this->assertEquals($data['approveDate'], $entity->getApproveDate()->format(\DateTimeInterface::ATOM));
+        $this->assertEquals($data['user']['username'], $entity->getUser()->getUsername());
     }
 
     public static function factoryDataProvider(): array

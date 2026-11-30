@@ -30,9 +30,9 @@ class AdminCompanyApiTest extends AbstractApiTestCase
         $dto->companyType = CompanyType::AGENCY;
 
         $response = $api->createCompany($dto);
-        self::assertEquals(CompanyType::AGENCY, $response->getCompanyType());
-        self::assertEquals($dto->title, $response->getTitle());
-        self::assertEquals($dto->companyType, $response->getCompanyType());
+        $this->assertEquals(CompanyType::AGENCY, $response->getCompanyType());
+        $this->assertEquals($dto->title, $response->getTitle());
+        $this->assertEquals($dto->companyType, $response->getCompanyType());
     }
 
     public function testUpdateCompany(): void
@@ -49,9 +49,9 @@ class AdminCompanyApiTest extends AbstractApiTestCase
         $dto->domain = 'typo3.com';
 
         $response = $api->updateCompany('00000000-0000-0000-0000-000000000000', $dto);
-        self::assertEquals($dto->title, $response->getTitle());
-        self::assertEquals($dto->companyType, $response->getCompanyType());
-        self::assertEquals($dto->vatId, $response->getVatId());
-        self::assertEquals($dto->domain, $response->getDomain());
+        $this->assertEquals($dto->title, $response->getTitle());
+        $this->assertEquals($dto->companyType, $response->getCompanyType());
+        $this->assertEquals($dto->vatId, $response->getVatId());
+        $this->assertEquals($dto->domain, $response->getDomain());
     }
 }

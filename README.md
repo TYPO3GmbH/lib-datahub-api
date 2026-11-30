@@ -4,7 +4,7 @@ This library can be used to interact with the TYPO3 Datahub. It provides a set o
 
 ## Installation
 
-**NOTE**: This library requires a minimum PHP version of 7.4
+**NOTE**: This library requires a minimum PHP version of 8.2
 
 ```bash
 composer require t3g/datahub-api-library

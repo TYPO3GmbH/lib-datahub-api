@@ -193,9 +193,7 @@ class EltsPlan implements \JsonSerializable
 
     public function getRuntime(): string
     {
-        $paidRuntimes = array_filter($this->runtimes, static function (EltsRuntime $eltsRuntime) {
-            return PaymentStatus::PAID === $eltsRuntime->getPaymentStatus();
-        });
+        $paidRuntimes = array_filter($this->runtimes, static fn (EltsRuntime $eltsRuntime) => PaymentStatus::PAID === $eltsRuntime->getPaymentStatus());
 
         $activeRuntime = null;
         $now = new \DateTimeImmutable();

@@ -27,7 +27,7 @@ class UserTest extends TestCase
     #[DataProvider('emailDataProvider')]
     public function testEmails(User $user, int $type, bool $onlyOptIn, ?string $expected): void
     {
-        self::assertEquals($expected, $user->getEmailByType($type, $onlyOptIn));
+        $this->assertEquals($expected, $user->getEmailByType($type, $onlyOptIn));
     }
 
     public static function emailDataProvider(): array
@@ -277,10 +277,10 @@ class UserTest extends TestCase
         $result = $user->getScheduledCertifications();
 
         if ($expectedToBeScheduled) {
-            self::assertArrayHasKey($certification->getType(), $result);
-            self::assertSame($certification, $result[$certification->getType()]);
+            $this->assertArrayHasKey($certification->getType(), $result);
+            $this->assertSame($certification, $result[$certification->getType()]);
         } else {
-            self::assertEmpty($result);
+            $this->assertEmpty($result);
         }
     }
 
@@ -317,7 +317,7 @@ class UserTest extends TestCase
         $expectation = [$address2, $address3];
         $result = $user->getAddressesByType(AddressType::TYPE_INVOICE);
 
-        self::assertEquals($expectation, $result);
-        self::assertTrue(array_is_list($result));
+        $this->assertEquals($expectation, $result);
+        $this->assertTrue(array_is_list($result));
     }
 }

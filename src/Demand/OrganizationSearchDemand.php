@@ -51,9 +51,7 @@ class OrganizationSearchDemand implements \JsonSerializable
      */
     public function jsonSerialize(): array
     {
-        return array_filter($this->toArray(), static function ($value): bool {
-            return null !== $value;
-        });
+        return array_filter($this->toArray(), static fn ($value): bool => null !== $value);
     }
 
     /**

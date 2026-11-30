@@ -22,7 +22,7 @@ class CertificationListFactoryTest extends TestCase
     {
         $list = CertificationListFactory::fromArray($data);
         foreach ($list as $entity) {
-            self::assertInstanceOf(Certification::class, $entity);
+            $this->assertInstanceOf(Certification::class, $entity);
         }
     }
 
@@ -60,7 +60,7 @@ class CertificationListFactoryTest extends TestCase
                         ],
                     ],
                     'length' => 2,
-                    'type' => 'App\\Entity\\CertificationList',
+                    'type' => \App\Entity\CertificationList::class,
                 ],
             ],
         ];

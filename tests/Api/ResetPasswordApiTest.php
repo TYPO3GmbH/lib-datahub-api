@@ -27,6 +27,6 @@ class ResetPasswordApiTest extends AbstractApiTestCase
         } catch (\Exception) {
             $anExceptionWasThrown = true;
         }
-        self::assertFalse($anExceptionWasThrown);
+        $this->assertFalse($anExceptionWasThrown);
     }
 }

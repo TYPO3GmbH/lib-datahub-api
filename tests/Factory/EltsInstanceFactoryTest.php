@@ -20,23 +20,23 @@ class EltsInstanceFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = EltsInstanceFactory::fromArray($data);
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['name'], $entity->getName());
-        self::assertEquals($data['owner'], $entity->getOwner());
-        self::assertEquals($data['ownerData'], $entity->getOwnerData());
-        self::assertEquals($data['eltsPlan']['uuid'], $entity->getEltsPlan()->getUuid());
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['name'], $entity->getName());
+        $this->assertEquals($data['owner'], $entity->getOwner());
+        $this->assertEquals($data['ownerData'], $entity->getOwnerData());
+        $this->assertEquals($data['eltsPlan']['uuid'], $entity->getEltsPlan()->getUuid());
 
         $releaseNotificationsCount = 0;
         if (isset($data['releaseNotifications'])) {
             $releaseNotificationsCount = count($data['releaseNotifications']);
         }
-        self::assertCount($releaseNotificationsCount, $entity->getReleaseNotifications());
+        $this->assertCount($releaseNotificationsCount, $entity->getReleaseNotifications());
 
         $technicalContactsCount = 0;
         if (isset($data['technicalContacts'])) {
             $technicalContactsCount = count($data['technicalContacts']);
         }
-        self::assertCount($technicalContactsCount, $entity->getTechnicalContacts());
+        $this->assertCount($technicalContactsCount, $entity->getTechnicalContacts());
     }
 
     public static function factoryDataProvider(): array

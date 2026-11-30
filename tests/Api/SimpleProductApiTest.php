@@ -26,9 +26,9 @@ class SimpleProductApiTest extends AbstractApiTestCase
         $simpleProductApi = new SimpleProductApi($this->getClient($this->getHandlerStack('GetSimpleProductsForCheckoutResponse.php', $container)));
         $products = $simpleProductApi->getProductsForCheckout(new RequestContext('user', 'oelie.boelie'));
 
-        self::assertSame('prod_King', $products['prod_King']['product']['id']);
-        self::assertSame(900, $products['prod_King']['discountedPrices']['price_King']);
-        self::assertSame('acct_testaccount', $products['prod_King']['account']);
+        $this->assertSame('prod_King', $products['prod_King']['product']['id']);
+        $this->assertSame(900, $products['prod_King']['discountedPrices']['price_King']);
+        $this->assertSame('acct_testaccount', $products['prod_King']['account']);
         self::assertRequest(
             $container,
             'GET',
@@ -46,8 +46,8 @@ class SimpleProductApiTest extends AbstractApiTestCase
             'king-of-the-association'
         );
 
-        self::assertSame('prod_King', $product['product']['id']);
-        self::assertSame('acct_testaccount', $product['account']);
+        $this->assertSame('prod_King', $product['product']['id']);
+        $this->assertSame('acct_testaccount', $product['account']);
         self::assertRequest(
             $container,
             'GET',

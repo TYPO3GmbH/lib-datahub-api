@@ -26,8 +26,8 @@ class CreateOfferAssemblerTest extends TestCase
         $assembler = new CreateOfferAssembler();
         $dto = $assembler->create($data)->getDto();
 
-        self::assertSame($data['payload'], $dto->payload);
-        self::assertSame($data['offerNumber'], $dto->offerNumber);
-        self::assertSame($data['cartIdentifier'], $dto->cartIdentifier);
+        $this->assertSame($data['payload'], $dto->payload);
+        $this->assertSame($data['offerNumber'], $dto->offerNumber);
+        $this->assertSame($data['cartIdentifier'], $dto->cartIdentifier);
     }
 }

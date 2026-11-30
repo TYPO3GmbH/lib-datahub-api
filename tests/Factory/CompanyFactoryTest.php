@@ -27,60 +27,60 @@ class CompanyFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = CompanyFactory::fromArray($data);
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['companyType'] ?? CompanyType::AGENCY, $entity->getCompanyType());
-        self::assertEquals($data['title'], $entity->getTitle());
-        self::assertEquals($data['email'], $entity->getEmail());
-        self::assertEquals($data['vatId'], $entity->getVatId());
-        self::assertEquals($data['city'] ?? null, $entity->getCity());
-        self::assertEquals($data['country']['iso'] ?? null, $entity->getCountry());
-        self::assertCount(1, $entity->getEmailAddresses());
-        self::assertEquals(
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['companyType'] ?? CompanyType::AGENCY, $entity->getCompanyType());
+        $this->assertEquals($data['title'], $entity->getTitle());
+        $this->assertEquals($data['email'], $entity->getEmail());
+        $this->assertEquals($data['vatId'], $entity->getVatId());
+        $this->assertEquals($data['city'] ?? null, $entity->getCity());
+        $this->assertEquals($data['country']['iso'] ?? null, $entity->getCountry());
+        $this->assertCount(1, $entity->getEmailAddresses());
+        $this->assertEquals(
             $data['emailAddresses'][0]['email'],
             $entity->getEmailAddresses()[0]->getEmail()
         );
-        self::assertEquals(
+        $this->assertEquals(
             $data['emailAddresses'][0]['type'],
             $entity->getEmailAddresses()[0]->getType()
         );
-        self::assertEquals(
+        $this->assertEquals(
             $data['employees'][0]['role'],
             $entity->getEmployee($data['employees'][0]['user']['username'])
                 ->getRole()
         );
-        self::assertCount(1, $entity->getEmployees());
-        self::assertEquals(
+        $this->assertCount(1, $entity->getEmployees());
+        $this->assertEquals(
             $data['employees'][0]['joinedAt'],
             $entity->getEmployee($data['employees'][0]['user']['username'])
                 ->getJoinedAt()
                 ->format(\DateTimeInterface::ATOM)
         );
-        self::assertEquals(
+        $this->assertEquals(
             $data['employees'][0]['role'],
             $entity->getEmployee($data['employees'][0]['user']['username'])
                 ->getRole()
         );
-        self::assertEquals($data['backlink'] ?? null, $entity->getBacklink());
-        self::assertCount(count($data['mapLocations'] ?? []), $entity->getMapLocations());
-        self::assertEquals($data['teaserText'] ?? null, $entity->getTeaserText());
-        self::assertEquals($data['profilePageText'] ?? null, $entity->getProfilePageText());
-        self::assertEquals($data['contactFormAddress'] ?? null, $entity->getContactFormAddress());
-        self::assertEquals($data['photo'] ?? null, $entity->getPhoto());
-        self::assertEquals($data['logo'] ?? null, $entity->getLogo());
+        $this->assertEquals($data['backlink'] ?? null, $entity->getBacklink());
+        $this->assertCount(count($data['mapLocations'] ?? []), $entity->getMapLocations());
+        $this->assertEquals($data['teaserText'] ?? null, $entity->getTeaserText());
+        $this->assertEquals($data['profilePageText'] ?? null, $entity->getProfilePageText());
+        $this->assertEquals($data['contactFormAddress'] ?? null, $entity->getContactFormAddress());
+        $this->assertEquals($data['photo'] ?? null, $entity->getPhoto());
+        $this->assertEquals($data['logo'] ?? null, $entity->getLogo());
         if (isset($data['headquarter'])) {
-            self::assertEquals($data['headquarter']['uuid'], $entity->getHeadquarter()->getUuid());
+            $this->assertEquals($data['headquarter']['uuid'], $entity->getHeadquarter()->getUuid());
         }
         if (isset($data['examAccesses'])) {
             foreach ($data['examAccesses'] as $examKey => $examAccess) {
-                self::assertEquals($examAccess['uuid'], $entity->getExamAccesses()[$examKey]->getUuid());
-                self::assertEquals($examAccess['voucher'], $entity->getExamAccesses()[$examKey]->getVoucher());
-                self::assertEquals($examAccess['certificationType'], $entity->getExamAccesses()[$examKey]->getCertificationType());
-                self::assertEquals($examAccess['certificationVersion'], $entity->getExamAccesses()[$examKey]->getCertificationVersion());
-                self::assertEquals($examAccess['status'], $entity->getExamAccesses()[$examKey]->getStatus());
+                $this->assertEquals($examAccess['uuid'], $entity->getExamAccesses()[$examKey]->getUuid());
+                $this->assertEquals($examAccess['voucher'], $entity->getExamAccesses()[$examKey]->getVoucher());
+                $this->assertEquals($examAccess['certificationType'], $entity->getExamAccesses()[$examKey]->getCertificationType());
+                $this->assertEquals($examAccess['certificationVersion'], $entity->getExamAccesses()[$examKey]->getCertificationVersion());
+                $this->assertEquals($examAccess['status'], $entity->getExamAccesses()[$examKey]->getStatus());
             }
         }
-        self::assertSame($data['status'], $entity->getStatus());
-        self::assertSame($data['status']['blockedFromPurchase'] ?? false, $entity->isBlockedFromPurchase());
+        $this->assertSame($data['status'], $entity->getStatus());
+        $this->assertSame($data['status']['blockedFromPurchase'] ?? false, $entity->isBlockedFromPurchase());
     }
 
     public static function factoryDataProvider(): array

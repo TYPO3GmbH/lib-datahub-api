@@ -23,25 +23,25 @@ class EmployeeFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = EmployeeFactory::fromArray($data);
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['role'], $entity->getRole());
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['role'], $entity->getRole());
         if (null !== $data['leftAt']) {
-            self::assertEquals($data['leftAt'], $entity->getLeftAt()->format(\DateTimeInterface::ATOM));
+            $this->assertEquals($data['leftAt'], $entity->getLeftAt()->format(\DateTimeInterface::ATOM));
         } else {
-            self::assertNull($entity->getLeftAt());
+            $this->assertNull($entity->getLeftAt());
         }
-        self::assertEquals($data['joinedAt'], $entity->getJoinedAt()->format(\DateTimeInterface::ATOM));
+        $this->assertEquals($data['joinedAt'], $entity->getJoinedAt()->format(\DateTimeInterface::ATOM));
 
         if (isset($data['user'])) {
-            self::assertEquals($data['user']['username'], $entity->getUser()->getUsername());
-            self::assertEquals($data['user']['firstName'], $entity->getUser()->getFirstName());
-            self::assertEquals($data['user']['lastName'], $entity->getUser()->getLastName());
+            $this->assertEquals($data['user']['username'], $entity->getUser()->getUsername());
+            $this->assertEquals($data['user']['firstName'], $entity->getUser()->getFirstName());
+            $this->assertEquals($data['user']['lastName'], $entity->getUser()->getLastName());
         }
         if (isset($data['company'])) {
-            self::assertEquals($data['company']['uuid'], $entity->getCompany()->getUuid());
-            self::assertEquals($data['company']['title'], $entity->getCompany()->getTitle());
-            self::assertEquals($data['company']['email'], $entity->getCompany()->getEmail());
-            self::assertEquals($data['company']['vatId'], $entity->getCompany()->getVatId());
+            $this->assertEquals($data['company']['uuid'], $entity->getCompany()->getUuid());
+            $this->assertEquals($data['company']['title'], $entity->getCompany()->getTitle());
+            $this->assertEquals($data['company']['email'], $entity->getCompany()->getEmail());
+            $this->assertEquals($data['company']['vatId'], $entity->getCompany()->getVatId());
         }
     }
 

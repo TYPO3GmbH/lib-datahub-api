@@ -26,8 +26,6 @@ class CompanyListFactory extends AbstractFactory
      */
     public static function fromArray(array $list): array
     {
-        return array_map(static function (array $data): Company {
-            return CompanyFactory::fromArray($data);
-        }, $list['entities']);
+        return array_map(CompanyFactory::fromArray(...), $list['entities']);
     }
 }

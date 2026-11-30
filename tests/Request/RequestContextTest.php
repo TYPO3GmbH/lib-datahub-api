@@ -21,8 +21,8 @@ final class RequestContextTest extends TestCase
         $identifier = 'oelie.boelie';
 
         $requestContext = RequestContext::fromCombinedIdentifier($type . ':' . $identifier);
-        self::assertSame($type, $requestContext->type);
-        self::assertSame($identifier, $requestContext->identifier);
+        $this->assertSame($type, $requestContext->type);
+        $this->assertSame($identifier, $requestContext->identifier);
     }
 
     public function testContextArrayIsCraftedCorrectly(): void
@@ -31,11 +31,11 @@ final class RequestContextTest extends TestCase
         $identifier = 'oelie.boelie';
 
         $requestContext = RequestContext::fromCombinedIdentifier($type . ':' . $identifier)->toArray();
-        self::assertArrayHasKey('context', $requestContext);
-        self::assertIsArray($requestContext['context']);
-        self::assertArrayHasKey('type', $requestContext['context']);
-        self::assertArrayHasKey('identifier', $requestContext['context']);
-        self::assertSame($type, $requestContext['context']['type']);
-        self::assertSame($identifier, $requestContext['context']['identifier']);
+        $this->assertArrayHasKey('context', $requestContext);
+        $this->assertIsArray($requestContext['context']);
+        $this->assertArrayHasKey('type', $requestContext['context']);
+        $this->assertArrayHasKey('identifier', $requestContext['context']);
+        $this->assertSame($type, $requestContext['context']['type']);
+        $this->assertSame($identifier, $requestContext['context']['identifier']);
     }
 }

@@ -24,7 +24,7 @@ class PrivacySettingsTest extends TestCase
             $propertyNames = array_keys($scope->getProperties());
 
             foreach ($propertyNames as $propertyName) {
-                self::assertSame(
+                $this->assertSame(
                     $scope->getProperty($propertyName),
                     $arrayRepresentation[$scope->getIdentifier()][$propertyName]
                 );
@@ -36,6 +36,6 @@ class PrivacySettingsTest extends TestCase
     {
         $privacySettings = PrivacySettingsFactory::default();
 
-        self::assertSame('public', $privacySettings->getProperty('public-profile.bio'));
+        $this->assertSame('public', $privacySettings->getProperty('public-profile.bio'));
     }
 }

@@ -27,7 +27,7 @@ class GdprApiTest extends AbstractApiTestCase
         } catch (\Exception) {
             $anExceptionWasThrown = true;
         }
-        self::assertFalse($anExceptionWasThrown);
+        $this->assertFalse($anExceptionWasThrown);
     }
 
     public function testConfirmUserDeletion(): void
@@ -38,10 +38,10 @@ class GdprApiTest extends AbstractApiTestCase
         $api = new GDPRApi($this->getClient($handler));
         $data = $api->confirmUserDeletion('oelie-boelie');
 
-        self::assertArrayHasKey('username', $data);
-        self::assertArrayHasKey('otrsIssue', $data);
-        self::assertArrayHasKey('deleteDate', $data);
-        self::assertArrayHasKey('comment', $data);
+        $this->assertArrayHasKey('username', $data);
+        $this->assertArrayHasKey('otrsIssue', $data);
+        $this->assertArrayHasKey('deleteDate', $data);
+        $this->assertArrayHasKey('comment', $data);
     }
 
     public function testGetUsersInDeletionProcess(): void
@@ -52,6 +52,6 @@ class GdprApiTest extends AbstractApiTestCase
         $api = new GDPRApi($this->getClient($handler));
         $data = $api->getUsersInDeletionProcess();
 
-        self::assertCount(1, $data);
+        $this->assertCount(1, $data);
     }
 }

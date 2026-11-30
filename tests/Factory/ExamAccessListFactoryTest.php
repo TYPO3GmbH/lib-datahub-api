@@ -28,7 +28,7 @@ class ExamAccessListFactoryTest extends TestCase
     {
         $list = ExamAccessListFactory::fromArray($data);
         foreach ($list as $entity) {
-            self::assertInstanceOf(ExamAccess::class, $entity);
+            $this->assertInstanceOf(ExamAccess::class, $entity);
         }
     }
 
@@ -83,7 +83,7 @@ class ExamAccessListFactoryTest extends TestCase
                         ],
                     ],
                     'length' => 2,
-                    'type' => 'App\\Entity\\ExamAccessList',
+                    'type' => \App\Entity\ExamAccessList::class,
                 ],
             ],
         ];

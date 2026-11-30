@@ -20,20 +20,20 @@ class AddressFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = AddressFactory::fromArray($data);
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['title'], $entity->getTitle());
-        self::assertEquals($data['firstName'], $entity->getFirstName());
-        self::assertEquals($data['lastName'], $entity->getLastName());
-        self::assertEquals($data['additionalAddressLine1'], $entity->getAdditionalAddressLine1());
-        self::assertEquals($data['additionalAddressLine2'], $entity->getAdditionalAddressLine2());
-        self::assertEquals($data['street'], $entity->getStreet());
-        self::assertEquals($data['city'], $entity->getCity());
-        self::assertEquals($data['country']['label'], $entity->getCountryLabel());
-        self::assertEquals($data['zip'], $entity->getZip());
-        self::assertEquals($data['type'], $entity->getType());
-        self::assertEquals($data['latitude'], $entity->getLatitude());
-        self::assertEquals($data['longitude'], $entity->getLongitude());
-        self::assertEquals($data['checksum'], $entity->getChecksum());
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['title'], $entity->getTitle());
+        $this->assertEquals($data['firstName'], $entity->getFirstName());
+        $this->assertEquals($data['lastName'], $entity->getLastName());
+        $this->assertEquals($data['additionalAddressLine1'], $entity->getAdditionalAddressLine1());
+        $this->assertEquals($data['additionalAddressLine2'], $entity->getAdditionalAddressLine2());
+        $this->assertEquals($data['street'], $entity->getStreet());
+        $this->assertEquals($data['city'], $entity->getCity());
+        $this->assertEquals($data['country']['label'], $entity->getCountryLabel());
+        $this->assertEquals($data['zip'], $entity->getZip());
+        $this->assertEquals($data['type'], $entity->getType());
+        $this->assertEquals($data['latitude'], $entity->getLatitude());
+        $this->assertEquals($data['longitude'], $entity->getLongitude());
+        $this->assertEquals($data['checksum'], $entity->getChecksum());
     }
 
     public static function factoryDataProvider(): array

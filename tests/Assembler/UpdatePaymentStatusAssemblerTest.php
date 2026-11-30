@@ -26,7 +26,7 @@ class UpdatePaymentStatusAssemblerTest extends TestCase
         $assembler = new UpdatePaymentStatusAssembler();
         $dto = $assembler->create($data)->getDto();
 
-        self::assertSame($data['orderNumber'], $dto->orderNumber);
-        self::assertSame($data['paymentStatus'], $dto->paymentStatus);
+        $this->assertSame($data['orderNumber'], $dto->orderNumber);
+        $this->assertSame($data['paymentStatus'], $dto->paymentStatus);
     }
 }

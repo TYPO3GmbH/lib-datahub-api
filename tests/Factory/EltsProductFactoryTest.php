@@ -25,10 +25,10 @@ class EltsProductFactoryTest extends TestCase
             'runtimes' => [],
         ]);
 
-        self::assertSame('12.4', $entity->getVersion());
-        self::assertSame('TYPO3GmbH', $entity->getVendor());
-        self::assertSame('elts-12.4-release', $entity->getRepository());
-        self::assertSame('https://support.typo3.com', $entity->getServiceDesk());
+        $this->assertSame('12.4', $entity->getVersion());
+        $this->assertSame('TYPO3GmbH', $entity->getVendor());
+        $this->assertSame('elts-12.4-release', $entity->getRepository());
+        $this->assertSame('https://support.typo3.com', $entity->getServiceDesk());
     }
 
     public function testVendorAndRepositoryMayBeNull(): void
@@ -41,7 +41,7 @@ class EltsProductFactoryTest extends TestCase
             'runtimes' => [],
         ]);
 
-        self::assertNull($entity->getVendor());
-        self::assertNull($entity->getRepository());
+        $this->assertNull($entity->getVendor());
+        $this->assertNull($entity->getRepository());
     }
 }

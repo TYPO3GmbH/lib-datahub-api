@@ -26,17 +26,17 @@ class VoucherCodeApiTest extends AbstractApiTestCase
         ]);
         $api = new VoucherCodeApi($this->getClient($handler));
         $response = $api->getVoucherCode('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('Event Voucher', $response->getTitle());
-        self::assertEquals('200 EUR discount for one event ticket', $response->getDescription());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getVoucherCode());
-        self::assertEquals('max.muster', $response->getUser()->getUsername());
-        self::assertEquals(VoucherCodeStatus::NEW, $response->getStatus());
-        self::assertEquals(1, $response->getUsages());
-        self::assertEquals(0, $response->getRedemptions());
-        self::assertFalse($response->getIsExpired());
-        self::assertFalse($response->getIsUsed());
-        self::assertTrue($response->getIsRedeemable());
+        $this->assertEquals('Event Voucher', $response->getTitle());
+        $this->assertEquals('200 EUR discount for one event ticket', $response->getDescription());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getVoucherCode());
+        $this->assertEquals('max.muster', $response->getUser()->getUsername());
+        $this->assertEquals(VoucherCodeStatus::NEW, $response->getStatus());
+        $this->assertEquals(1, $response->getUsages());
+        $this->assertEquals(0, $response->getRedemptions());
+        $this->assertFalse($response->getIsExpired());
+        $this->assertFalse($response->getIsUsed());
+        $this->assertTrue($response->getIsRedeemable());
     }
 
     public function testUpdateVoucherCode(): void
@@ -46,17 +46,17 @@ class VoucherCodeApiTest extends AbstractApiTestCase
         ]);
         $api = new VoucherCodeApi($this->getClient($handler));
         $response = $api->updateVoucherCode('00000000-0000-0000-0000-000000000000', $this->getTestVoucherCode());
-        self::assertEquals('Event Voucher Updated', $response->getTitle());
-        self::assertEquals('200 EUR discount for one event ticket', $response->getDescription());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getVoucherCode());
-        self::assertEquals('max.muster', $response->getUser()->getUsername());
-        self::assertEquals(VoucherCodeStatus::NEW, $response->getStatus());
-        self::assertEquals(1, $response->getUsages());
-        self::assertEquals(0, $response->getRedemptions());
-        self::assertFalse($response->getIsExpired());
-        self::assertFalse($response->getIsUsed());
-        self::assertTrue($response->getIsRedeemable());
+        $this->assertEquals('Event Voucher Updated', $response->getTitle());
+        $this->assertEquals('200 EUR discount for one event ticket', $response->getDescription());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getVoucherCode());
+        $this->assertEquals('max.muster', $response->getUser()->getUsername());
+        $this->assertEquals(VoucherCodeStatus::NEW, $response->getStatus());
+        $this->assertEquals(1, $response->getUsages());
+        $this->assertEquals(0, $response->getRedemptions());
+        $this->assertFalse($response->getIsExpired());
+        $this->assertFalse($response->getIsUsed());
+        $this->assertTrue($response->getIsRedeemable());
     }
 
     public function testRedeemVoucherCode(): void
@@ -66,15 +66,15 @@ class VoucherCodeApiTest extends AbstractApiTestCase
         ]);
         $api = new VoucherCodeApi($this->getClient($handler));
         $response = $api->redeemVoucherCode('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getVoucherCode());
-        self::assertEquals('max.muster', $response->getUser()->getUsername());
-        self::assertEquals(VoucherCodeStatus::USED, $response->getStatus());
-        self::assertEquals(1, $response->getUsages());
-        self::assertEquals(1, $response->getRedemptions());
-        self::assertFalse($response->getIsExpired());
-        self::assertTrue($response->getIsUsed());
-        self::assertFalse($response->getIsRedeemable());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getVoucherCode());
+        $this->assertEquals('max.muster', $response->getUser()->getUsername());
+        $this->assertEquals(VoucherCodeStatus::USED, $response->getStatus());
+        $this->assertEquals(1, $response->getUsages());
+        $this->assertEquals(1, $response->getRedemptions());
+        $this->assertFalse($response->getIsExpired());
+        $this->assertTrue($response->getIsUsed());
+        $this->assertFalse($response->getIsRedeemable());
     }
 
     public function testDeleteVoucherCode(): void

@@ -34,12 +34,12 @@ class CheckoutApiTest extends AbstractApiTestCase
         $response = $this->createApi(['customerSessionClientSecret' => 'cuss_secret', 'legalBody' => 't3company', 'mode' => 'payment', 'currency' => 'eur', 'amount' => 100, 'products' => [], 'licenses' => [0]])
             ->createCheckoutSession(RequestContext::fromCombinedIdentifier('organization:4c3b2a10-0000-0000-0000-000000000000'), 'elts', new CheckoutPayloadDto([new CheckoutItemDto('price_1', 2, ['version' => '9.5'])]));
 
-        self::assertSame('t3company', $response['legalBody']);
+        $this->assertSame('t3company', $response['legalBody']);
         $request = $this->history[0]['request'];
-        self::assertSame('POST', $request->getMethod());
-        self::assertSame('/api/checkout/elts/checkout-session', $request->getUri()->getPath());
-        self::assertStringContainsString('context%5Btype%5D=organization', $request->getUri()->getQuery());
-        self::assertSame(
+        $this->assertSame('POST', $request->getMethod());
+        $this->assertSame('/api/checkout/elts/checkout-session', $request->getUri()->getPath());
+        $this->assertStringContainsString('context%5Btype%5D=organization', $request->getUri()->getQuery());
+        $this->assertSame(
             ['items' => [['priceId' => 'price_1', 'quantity' => 2, 'metadata' => ['version' => '9.5']]], 'addressUuid' => null, 'referenceNumber' => null, 'payByInvoice' => false, 'offerUuid' => null, 'legalBody' => null, 'licensesUsedFor' => []],
             json_decode((string) $request->getBody(), true, 512, JSON_THROW_ON_ERROR)
         );
@@ -49,7 +49,7 @@ class CheckoutApiTest extends AbstractApiTestCase
     {
         $this->createApi([])->createCheckoutSession(RequestContext::fromCombinedIdentifier('user:max.muster'), 'certification', [['priceId' => 'price_1', 'quantity' => 1]]);
 
-        self::assertSame(['items' => [['priceId' => 'price_1', 'quantity' => 1]]], json_decode((string) $this->history[0]['request']->getBody(), true, 512, JSON_THROW_ON_ERROR));
+        $this->assertSame(['items' => [['priceId' => 'price_1', 'quantity' => 1]]], json_decode((string) $this->history[0]['request']->getBody(), true, 512, JSON_THROW_ON_ERROR));
     }
 
     public function testCreateCheckoutSessionSendsLegalBody(): void
@@ -57,8 +57,8 @@ class CheckoutApiTest extends AbstractApiTestCase
         $this->createApi([])->createCheckoutSession(RequestContext::fromCombinedIdentifier('user:max.muster'), CheckoutScope::SIMPLE_PRODUCT, new CheckoutPayloadDto([new CheckoutItemDto('price_1')], legalBody: LegalBody::TYPO3_ASSOCIATION));
 
         $request = $this->history[0]['request'];
-        self::assertSame('/api/checkout/simple_product/checkout-session', $request->getUri()->getPath());
-        self::assertSame(LegalBody::TYPO3_ASSOCIATION, json_decode((string) $request->getBody(), true, 512, JSON_THROW_ON_ERROR)['legalBody']);
+        $this->assertSame('/api/checkout/simple_product/checkout-session', $request->getUri()->getPath());
+        $this->assertSame(LegalBody::TYPO3_ASSOCIATION, json_decode((string) $request->getBody(), true, 512, JSON_THROW_ON_ERROR)['legalBody']);
     }
 
     public function testGetPricingInformationSendsPayload(): void
@@ -66,15 +66,15 @@ class CheckoutApiTest extends AbstractApiTestCase
         $this->createApi([])->getPricingInformation(RequestContext::fromCombinedIdentifier('user:max.muster'), 'membership', new CheckoutPayloadDto([new CheckoutItemDto('price_1')], 'address-uuid'));
 
         $request = $this->history[0]['request'];
-        self::assertSame('/api/checkout/membership/pricing-information', $request->getUri()->getPath());
-        self::assertSame('address-uuid', json_decode((string) $request->getBody(), true, 512, JSON_THROW_ON_ERROR)['addressUuid']);
+        $this->assertSame('/api/checkout/membership/pricing-information', $request->getUri()->getPath());
+        $this->assertSame('address-uuid', json_decode((string) $request->getBody(), true, 512, JSON_THROW_ON_ERROR)['addressUuid']);
     }
 
     public function testGetPricingInformationSupportsLegacyArguments(): void
     {
         $this->createApi([])->getPricingInformation(RequestContext::fromCombinedIdentifier('user:max.muster'), 'membership', 'address-uuid', [['priceId' => 'price_1', 'quantity' => 1]]);
 
-        self::assertSame(['items' => [['priceId' => 'price_1', 'quantity' => 1]], 'addressUuid' => 'address-uuid'], json_decode((string) $this->history[0]['request']->getBody(), true, 512, JSON_THROW_ON_ERROR));
+        $this->assertSame(['items' => [['priceId' => 'price_1', 'quantity' => 1]], 'addressUuid' => 'address-uuid'], json_decode((string) $this->history[0]['request']->getBody(), true, 512, JSON_THROW_ON_ERROR));
     }
 
     public function testFinalizeOrderReturnsIntent(): void
@@ -82,19 +82,19 @@ class CheckoutApiTest extends AbstractApiTestCase
         $response = $this->createApi(['orderNumber' => 'STR-1', 'intent' => ['type' => 'setup', 'clientSecret' => 'seti_secret'], 'hostedInvoiceUrl' => null, 'payment_intent_client_secret' => 'seti_secret', 'hosted_invoice_url' => null])
             ->finalizeOrder(RequestContext::fromCombinedIdentifier('organization:4c3b2a10-0000-0000-0000-000000000000'), 'suite', new CheckoutPayloadDto([new CheckoutItemDto('price_1')], 'address-uuid', 'PO-42', true));
 
-        self::assertSame(['type' => 'setup', 'clientSecret' => 'seti_secret'], $response['intent']);
+        $this->assertSame(['type' => 'setup', 'clientSecret' => 'seti_secret'], $response['intent']);
         $request = $this->history[0]['request'];
-        self::assertSame('/api/checkout/suite/finalize-order', $request->getUri()->getPath());
+        $this->assertSame('/api/checkout/suite/finalize-order', $request->getUri()->getPath());
         $body = json_decode((string) $request->getBody(), true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame('PO-42', $body['referenceNumber']);
-        self::assertTrue($body['payByInvoice']);
+        $this->assertSame('PO-42', $body['referenceNumber']);
+        $this->assertTrue($body['payByInvoice']);
     }
 
     public function testGetBillingPortalSessionSendsReturnUrl(): void
     {
         $this->createApi(['url' => 'https://billing.stripe.com/session'])->getBillingPortalSession(RequestContext::fromCombinedIdentifier('user:max.muster'), 'membership', 'https://my.typo3.org/membership');
 
-        self::assertSame(['return_url' => 'https://my.typo3.org/membership'], json_decode((string) $this->history[0]['request']->getBody(), true, 512, JSON_THROW_ON_ERROR));
+        $this->assertSame(['return_url' => 'https://my.typo3.org/membership'], json_decode((string) $this->history[0]['request']->getBody(), true, 512, JSON_THROW_ON_ERROR));
     }
 
     /**

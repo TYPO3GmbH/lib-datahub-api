@@ -70,14 +70,10 @@ class PublicProfileFactory extends AbstractFactory
             $publicProfile->setAvatar($data['avatar']);
         }
         if (isset($data['links'])) {
-            $publicProfile->setLinks(array_map(static function ($link) {
-                return LinkFactory::fromArray($link);
-            }, $data['links']));
+            $publicProfile->setLinks(array_map(LinkFactory::fromArray(...), $data['links']));
         }
         if (isset($data['certifications'])) {
-            $publicProfile->setCertifications(array_map(static function ($certification) {
-                return CertificationFactory::fromArray($certification);
-            }, $data['certifications']));
+            $publicProfile->setCertifications(array_map(CertificationFactory::fromArray(...), $data['certifications']));
         }
         if (isset($data['membership'])) {
             $publicProfile->setMembership(SubscriptionFactory::fromArray($data['membership']));

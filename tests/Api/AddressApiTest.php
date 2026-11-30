@@ -24,18 +24,18 @@ class AddressApiTest extends AbstractApiTestCase
         ]);
         $api = new AddressApi($this->getClient($handler));
         $response = $api->getUserAddress('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('Home', $response->getTitle());
-        self::assertEquals('Musterstraße 123', $response->getStreet());
-        self::assertEquals('12345', $response->getZip());
-        self::assertEquals('Musterdorf', $response->getCity());
-        self::assertEquals('Germany', $response->getCountryLabel());
-        self::assertEquals('DE', $response->getCountry());
-        self::assertEquals(16, $response->getType());
-        self::assertTrue($response->isPostalAddress());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('Home', $response->getTitle());
+        $this->assertEquals('Musterstraße 123', $response->getStreet());
+        $this->assertEquals('12345', $response->getZip());
+        $this->assertEquals('Musterdorf', $response->getCity());
+        $this->assertEquals('Germany', $response->getCountryLabel());
+        $this->assertEquals('DE', $response->getCountry());
+        $this->assertEquals(16, $response->getType());
+        $this->assertTrue($response->isPostalAddress());
         $response->setDeliveryAddress(true);
-        self::assertTrue($response->isPostalAddress());
-        self::assertTrue($response->isDeliveryAddress());
+        $this->assertTrue($response->isPostalAddress());
+        $this->assertTrue($response->isDeliveryAddress());
     }
 
     public function testGetCompanyAddress(): void
@@ -45,18 +45,18 @@ class AddressApiTest extends AbstractApiTestCase
         ]);
         $api = new AddressApi($this->getClient($handler));
         $response = $api->getCompanyAddress('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('Home', $response->getTitle());
-        self::assertEquals('Musterstraße 123', $response->getStreet());
-        self::assertEquals('12345', $response->getZip());
-        self::assertEquals('Musterdorf', $response->getCity());
-        self::assertEquals('Germany', $response->getCountryLabel());
-        self::assertEquals('DE', $response->getCountry());
-        self::assertEquals(16, $response->getType());
-        self::assertTrue($response->isPostalAddress());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('Home', $response->getTitle());
+        $this->assertEquals('Musterstraße 123', $response->getStreet());
+        $this->assertEquals('12345', $response->getZip());
+        $this->assertEquals('Musterdorf', $response->getCity());
+        $this->assertEquals('Germany', $response->getCountryLabel());
+        $this->assertEquals('DE', $response->getCountry());
+        $this->assertEquals(16, $response->getType());
+        $this->assertTrue($response->isPostalAddress());
         $response->setDeliveryAddress(true);
-        self::assertTrue($response->isPostalAddress());
-        self::assertTrue($response->isDeliveryAddress());
+        $this->assertTrue($response->isPostalAddress());
+        $this->assertTrue($response->isDeliveryAddress());
     }
 
     public function testCreateAddressForUser(): void
@@ -66,13 +66,13 @@ class AddressApiTest extends AbstractApiTestCase
         ]);
         $api = new AddressApi($this->getClient($handler));
         $response = $api->createAddressForUser('oelie-boelie', $this->getTestAddress());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('Home', $response->getTitle());
-        self::assertEquals('Musterstraße 123', $response->getStreet());
-        self::assertEquals('12345', $response->getZip());
-        self::assertEquals('Musterdorf', $response->getCity());
-        self::assertEquals('DE', $response->getCountry());
-        self::assertEquals('DE-NW', $response->getState());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('Home', $response->getTitle());
+        $this->assertEquals('Musterstraße 123', $response->getStreet());
+        $this->assertEquals('12345', $response->getZip());
+        $this->assertEquals('Musterdorf', $response->getCity());
+        $this->assertEquals('DE', $response->getCountry());
+        $this->assertEquals('DE-NW', $response->getState());
     }
 
     public function testCreateAddressForCompany(): void
@@ -82,13 +82,13 @@ class AddressApiTest extends AbstractApiTestCase
         ]);
         $api = new AddressApi($this->getClient($handler));
         $response = $api->createAddressForCompany('00000000-0000-0000-0000-000000000000', $this->getTestAddress());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('Home', $response->getTitle());
-        self::assertEquals('Musterstraße 123', $response->getStreet());
-        self::assertEquals('12345', $response->getZip());
-        self::assertEquals('Musterdorf', $response->getCity());
-        self::assertEquals('DE', $response->getCountry());
-        self::assertEquals('DE-NW', $response->getState());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('Home', $response->getTitle());
+        $this->assertEquals('Musterstraße 123', $response->getStreet());
+        $this->assertEquals('12345', $response->getZip());
+        $this->assertEquals('Musterdorf', $response->getCity());
+        $this->assertEquals('DE', $response->getCountry());
+        $this->assertEquals('DE-NW', $response->getState());
     }
 
     public function testUpdateUserAddress(): void
@@ -98,12 +98,12 @@ class AddressApiTest extends AbstractApiTestCase
         ]);
         $api = new AddressApi($this->getClient($handler));
         $response = $api->updateUserAddress('00000000-0000-0000-0000-000000000000', $this->getTestAddress());
-        self::assertEquals('Home', $response->getTitle());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('Musterstraße 123', $response->getStreet());
-        self::assertEquals('12345', $response->getZip());
-        self::assertEquals('Musterdorf', $response->getCity());
-        self::assertEquals('DE', $response->getCountry());
+        $this->assertEquals('Home', $response->getTitle());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('Musterstraße 123', $response->getStreet());
+        $this->assertEquals('12345', $response->getZip());
+        $this->assertEquals('Musterdorf', $response->getCity());
+        $this->assertEquals('DE', $response->getCountry());
     }
 
     public function testUpdateCompanyAddress(): void
@@ -113,12 +113,12 @@ class AddressApiTest extends AbstractApiTestCase
         ]);
         $api = new AddressApi($this->getClient($handler));
         $response = $api->updateCompanyAddress('00000000-0000-0000-0000-000000000000', $this->getTestAddress());
-        self::assertEquals('Home', $response->getTitle());
-        self::assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertEquals('Musterstraße 123', $response->getStreet());
-        self::assertEquals('12345', $response->getZip());
-        self::assertEquals('Musterdorf', $response->getCity());
-        self::assertEquals('DE', $response->getCountry());
+        $this->assertEquals('Home', $response->getTitle());
+        $this->assertEquals('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertEquals('Musterstraße 123', $response->getStreet());
+        $this->assertEquals('12345', $response->getZip());
+        $this->assertEquals('Musterdorf', $response->getCity());
+        $this->assertEquals('DE', $response->getCountry());
     }
 
     public function testDeleteUserAddress(): void

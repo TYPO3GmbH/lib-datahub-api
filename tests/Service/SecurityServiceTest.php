@@ -113,6 +113,6 @@ class SecurityServiceTest extends TestCase
     #[DataProvider('sensitiveDataDataProvider')]
     public function testAnonymizeSensitiveData(array $input, array $expectedOutput): void
     {
-        self::assertSame($expectedOutput, SecurityService::anonymizeSensitiveData($input));
+        $this->assertSame($expectedOutput, SecurityService::anonymizeSensitiveData($input));
     }
 }

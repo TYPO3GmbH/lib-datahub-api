@@ -27,7 +27,7 @@ class SubscriptionListFactoryTest extends TestCase
     {
         $list = SubscriptionListFactory::fromArray($data);
         foreach ($list as $entity) {
-            self::assertInstanceOf(Subscription::class, $entity);
+            $this->assertInstanceOf(Subscription::class, $entity);
         }
     }
 
@@ -82,7 +82,7 @@ class SubscriptionListFactoryTest extends TestCase
                         ],
                     ],
                     'length' => 2,
-                    'type' => 'App\\Entity\\SubscriptionList',
+                    'type' => \App\Entity\SubscriptionList::class,
                 ],
             ],
         ];

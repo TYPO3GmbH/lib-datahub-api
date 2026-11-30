@@ -22,14 +22,14 @@ class OldUserApiTest extends AbstractApiTestCase
         ]);
         $api = new OldUserApi($this->getClient($handler));
         $response = $api->search('neo');
-        self::assertIsArray($response);
-        self::assertCount(3, $response);
+        $this->assertIsArray($response);
+        $this->assertCount(3, $response);
         $entity = array_pop($response);
-        self::assertArrayHasKey('username', $entity);
-        self::assertArrayHasKey('email', $entity);
-        self::assertArrayHasKey('deleteDate', $entity);
-        self::assertArrayHasKey('otrsIssue', $entity);
-        self::assertArrayHasKey('comment', $entity);
+        $this->assertArrayHasKey('username', $entity);
+        $this->assertArrayHasKey('email', $entity);
+        $this->assertArrayHasKey('deleteDate', $entity);
+        $this->assertArrayHasKey('otrsIssue', $entity);
+        $this->assertArrayHasKey('comment', $entity);
     }
 
     public function testGetReservedUser(): void
@@ -38,13 +38,13 @@ class OldUserApiTest extends AbstractApiTestCase
             require __DIR__ . '/../Fixtures/GetReservedUserResponse.php',
         ]);
         $response = (new OldUserApi($this->getClient($handler)))->getReservedUser('11111111-1111-1111-1111-111111111111');
-        self::assertEquals('11111111-1111-1111-1111-111111111111', $response->getUuid());
-        self::assertEquals('serious.spam', $response->getUsername());
-        self::assertEquals('spammer@spam.org', $response->getEmail());
-        self::assertEquals('2020-01-10T00:00:00+00:00', $response->getDeleteDate()->format(\DateTimeInterface::ATOM));
-        self::assertEquals('123', $response->getOtrsIssue());
-        self::assertEquals('Is a spammer', $response->getComment());
-        self::assertEquals('DELETED', $response->getStatus());
+        $this->assertEquals('11111111-1111-1111-1111-111111111111', $response->getUuid());
+        $this->assertEquals('serious.spam', $response->getUsername());
+        $this->assertEquals('spammer@spam.org', $response->getEmail());
+        $this->assertEquals('2020-01-10T00:00:00+00:00', $response->getDeleteDate()->format(\DateTimeInterface::ATOM));
+        $this->assertEquals('123', $response->getOtrsIssue());
+        $this->assertEquals('Is a spammer', $response->getComment());
+        $this->assertEquals('DELETED', $response->getStatus());
     }
 
     public function testReEnable(): void
@@ -54,12 +54,12 @@ class OldUserApiTest extends AbstractApiTestCase
         ]);
         $api = new OldUserApi($this->getClient($handler));
         $response = $api->reEnable('oelie-boelie');
-        self::assertEquals('oelie-boelie', $response->getUsername());
-        self::assertSame('oelie.boelie@typo3.org', $response->getPrimaryEmail());
-        self::assertCount(2, $response->getAddresses());
-        self::assertCount(2, $response->getLinks());
-        self::assertCount(1, $response->getCertifications());
-        self::assertEquals('COMMUNITY', $response->getMembership()->getSubscriptionSubType());
+        $this->assertEquals('oelie-boelie', $response->getUsername());
+        $this->assertSame('oelie.boelie@typo3.org', $response->getPrimaryEmail());
+        $this->assertCount(2, $response->getAddresses());
+        $this->assertCount(2, $response->getLinks());
+        $this->assertCount(1, $response->getCertifications());
+        $this->assertEquals('COMMUNITY', $response->getMembership()->getSubscriptionSubType());
     }
 
     public function testReEnableWithEmail(): void
@@ -69,11 +69,11 @@ class OldUserApiTest extends AbstractApiTestCase
         ]);
         $api = new OldUserApi($this->getClient($handler));
         $response = $api->reEnable('oelie-boelie', 'foo@bar.baz');
-        self::assertEquals('oelie-boelie', $response->getUsername());
-        self::assertSame('foo@bar.baz', $response->getPrimaryEmail());
-        self::assertCount(2, $response->getAddresses());
-        self::assertCount(2, $response->getLinks());
-        self::assertCount(1, $response->getCertifications());
-        self::assertEquals('COMMUNITY', $response->getMembership()->getSubscriptionSubType());
+        $this->assertEquals('oelie-boelie', $response->getUsername());
+        $this->assertSame('foo@bar.baz', $response->getPrimaryEmail());
+        $this->assertCount(2, $response->getAddresses());
+        $this->assertCount(2, $response->getLinks());
+        $this->assertCount(1, $response->getCertifications());
+        $this->assertEquals('COMMUNITY', $response->getMembership()->getSubscriptionSubType());
     }
 }

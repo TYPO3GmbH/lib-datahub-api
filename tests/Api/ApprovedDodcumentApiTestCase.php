@@ -23,9 +23,9 @@ class ApprovedDodcumentApiTestCase extends AbstractApiTestCase
         ]);
         $response = (new ApprovedDocumentApi($this->getClient($handler)))
             ->approveDocument('oelie-boelie', $this->getTestApprovedDocument());
-        self::assertEquals('foo', $response->getDocumentIdentifier());
-        self::assertEquals('1.2.3', $response->getDocumentVersion());
-        self::assertEquals('2020-02-26T00:00:00+00:00', $response->getApproveDate()->format(\DateTimeInterface::ATOM));
+        $this->assertEquals('foo', $response->getDocumentIdentifier());
+        $this->assertEquals('1.2.3', $response->getDocumentVersion());
+        $this->assertEquals('2020-02-26T00:00:00+00:00', $response->getApproveDate()->format(\DateTimeInterface::ATOM));
     }
 
     private function getTestApprovedDocument(): ApprovedDocument

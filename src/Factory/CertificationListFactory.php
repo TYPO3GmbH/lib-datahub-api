@@ -26,8 +26,6 @@ class CertificationListFactory extends AbstractFactory
      */
     public static function fromArray(array $list): array
     {
-        return array_map(static function (array $data): Certification {
-            return CertificationFactory::fromArray($data);
-        }, $list['entities']);
+        return array_map(CertificationFactory::fromArray(...), $list['entities']);
     }
 }

@@ -24,10 +24,10 @@ class EmailAddressApiTest extends AbstractApiTestCase
             require __DIR__ . '/../Fixtures/GetUserEmailAddressesListResponse.php',
         ]);
         $response = (new EmailAddressApi($this->getClient($handler)))->getAllUserEmailAddresses();
-        self::assertIsArray($response);
-        self::assertCount(4, $response);
+        $this->assertIsArray($response);
+        $this->assertCount(4, $response);
         foreach ($response as $key => $item) {
-            self::assertInstanceOf(UserEmail::class, $item, 'Element ' . $key . ' is not of type ' . UserEmail::class);
+            $this->assertInstanceOf(UserEmail::class, $item, 'Element ' . $key . ' is not of type ' . UserEmail::class);
         }
     }
 
@@ -37,10 +37,10 @@ class EmailAddressApiTest extends AbstractApiTestCase
             require __DIR__ . '/../Fixtures/GetEmailAddressResponse.php',
         ]);
         $response = (new EmailAddressApi($this->getClient($handler)))->getEmailAddress('00000000-0000-0000-0000-000000000000');
-        self::assertSame('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertSame('max@example.com', $response->getEmail());
-        self::assertSame(EmailType::PRIMARY | EmailType::BILLING | EmailType::VOTING, $response->getType());
-        self::assertNull($response->getOptIn());
+        $this->assertSame('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertSame('max@example.com', $response->getEmail());
+        $this->assertSame(EmailType::PRIMARY | EmailType::BILLING | EmailType::VOTING, $response->getType());
+        $this->assertNull($response->getOptIn());
     }
 
     public function testIsUserEmailAddressUniquePositive(): void
@@ -49,7 +49,7 @@ class EmailAddressApiTest extends AbstractApiTestCase
             require __DIR__ . '/../Fixtures/GetIsUserEmailAddressUniquePositiveResponse.php',
         ]);
         $response = (new EmailAddressApi($this->getClient($handler)))->isUserEmailAddressUnique('foo@bar.baz');
-        self::assertTrue($response);
+        $this->assertTrue($response);
     }
 
     public function testIsUserEmailAddressUniqueNegative(): void
@@ -58,7 +58,7 @@ class EmailAddressApiTest extends AbstractApiTestCase
             require __DIR__ . '/../Fixtures/GetIsUserEmailAddressUniqueNegativeResponse.php',
         ]);
         $response = (new EmailAddressApi($this->getClient($handler)))->isUserEmailAddressUnique('foo@bar.baz');
-        self::assertFalse($response);
+        $this->assertFalse($response);
     }
 
     public function testUpdateEmailAddress(): void
@@ -67,10 +67,10 @@ class EmailAddressApiTest extends AbstractApiTestCase
             require __DIR__ . '/../Fixtures/GetEmailAddressResponse.php',
         ]);
         $response = (new EmailAddressApi($this->getClient($handler)))->updateEmailAddress('00000000-0000-0000-0000-000000000000', $this->getEmailAddress());
-        self::assertSame('00000000-0000-0000-0000-000000000000', $response->getUuid());
-        self::assertSame('max@example.com', $response->getEmail());
-        self::assertSame(EmailType::PRIMARY | EmailType::BILLING | EmailType::VOTING, $response->getType());
-        self::assertNull($response->getOptIn());
+        $this->assertSame('00000000-0000-0000-0000-000000000000', $response->getUuid());
+        $this->assertSame('max@example.com', $response->getEmail());
+        $this->assertSame(EmailType::PRIMARY | EmailType::BILLING | EmailType::VOTING, $response->getType());
+        $this->assertNull($response->getOptIn());
     }
 
     public function testDeleteEmailAddress(): void
@@ -85,7 +85,7 @@ class EmailAddressApiTest extends AbstractApiTestCase
         } catch (\Exception) {
             $anExceptionWasThrown = true;
         }
-        self::assertFalse($anExceptionWasThrown);
+        $this->assertFalse($anExceptionWasThrown);
     }
 
     private function getEmailAddress(): EmailAddress

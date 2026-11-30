@@ -15,15 +15,6 @@ namespace T3G\DatahubApiLibrary\Entity;
  */
 abstract class AbstractPaginatedList implements \JsonSerializable
 {
-    /** @var array<string, mixed> */
-    protected array $meta;
-
-    /** @var array<string, mixed> */
-    protected array $links;
-
-    /** @var array<int, D> */
-    protected array $data;
-
     /**
      * AbstractPaginatedList constructor.
      *
@@ -31,11 +22,8 @@ abstract class AbstractPaginatedList implements \JsonSerializable
      * @param array<string, mixed> $links
      * @param array<int, D>        $data
      */
-    public function __construct(array $meta, array $links, array $data)
+    public function __construct(protected array $meta, protected array $links, protected array $data)
     {
-        $this->meta = $meta;
-        $this->links = $links;
-        $this->data = $data;
     }
 
     /**

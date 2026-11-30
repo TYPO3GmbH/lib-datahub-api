@@ -28,13 +28,13 @@ class OrderApiTest extends AbstractApiTestCase
         ]);
         $response = (new OrderApi($this->getClient($handler)))
             ->getOrder('00000000-0000-0000-0000-000000000000');
-        self::assertEquals('A12345', $response->getOrderNumber());
-        self::assertIsArray($response->getPayload());
-        self::assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
-        self::assertCount(1, $response->getInvoices());
+        $this->assertEquals('A12345', $response->getOrderNumber());
+        $this->assertIsArray($response->getPayload());
+        $this->assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
+        $this->assertCount(1, $response->getInvoices());
         $firstInvoice = $response->getInvoices()[0];
-        self::assertSame('https://dienmam.com/invoice', $firstInvoice->getLink());
-        self::assertSame((new \DateTimeImmutable('2020-01-10T00:00:00+00:00'))->getTimestamp(), $firstInvoice->getDate()->getTimestamp());
+        $this->assertSame('https://dienmam.com/invoice', $firstInvoice->getLink());
+        $this->assertSame((new \DateTimeImmutable('2020-01-10T00:00:00+00:00'))->getTimestamp(), $firstInvoice->getDate()->getTimestamp());
     }
 
     public function getOrderByOrderNumber(): void
@@ -44,13 +44,13 @@ class OrderApiTest extends AbstractApiTestCase
         ]);
         $response = (new OrderApi($this->getClient($handler)))
             ->getOrderByOrderNumber('A12345');
-        self::assertEquals('A12345', $response->getOrderNumber());
-        self::assertIsArray($response->getPayload());
-        self::assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
-        self::assertCount(1, $response->getInvoices());
+        $this->assertEquals('A12345', $response->getOrderNumber());
+        $this->assertIsArray($response->getPayload());
+        $this->assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
+        $this->assertCount(1, $response->getInvoices());
         $firstInvoice = $response->getInvoices()[0];
-        self::assertSame('https://dienmam.com/invoice', $firstInvoice->getLink());
-        self::assertSame((new \DateTimeImmutable('2020-01-10T00:00:00+00:00'))->getTimestamp(), $firstInvoice->getDate()->getTimestamp());
+        $this->assertSame('https://dienmam.com/invoice', $firstInvoice->getLink());
+        $this->assertSame((new \DateTimeImmutable('2020-01-10T00:00:00+00:00'))->getTimestamp(), $firstInvoice->getDate()->getTimestamp());
     }
 
     /**
@@ -70,7 +70,7 @@ class OrderApiTest extends AbstractApiTestCase
         $orderList = (new OrderApi($this->getClient($handler)))
             ->searchOrders(new OrderSearchDemand(), $limit);
 
-        self::assertCount($limit ?? 10, $orderList->getData());
+        $this->assertCount($limit ?? 10, $orderList->getData());
     }
 
     public static function searchOrdersDataProvider(): \Generator
@@ -87,9 +87,9 @@ class OrderApiTest extends AbstractApiTestCase
         ]);
         $response = (new OrderApi($this->getClient($handler)))
             ->createOrderForUser('oelie-boelie', $this->getTestOrder());
-        self::assertEquals('A12345', $response->getOrderNumber());
-        self::assertIsArray($response->getPayload());
-        self::assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
+        $this->assertEquals('A12345', $response->getOrderNumber());
+        $this->assertIsArray($response->getPayload());
+        $this->assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
     }
 
     public function testCreateOrderForCompany(): void
@@ -99,9 +99,9 @@ class OrderApiTest extends AbstractApiTestCase
         ]);
         $response = (new OrderApi($this->getClient($handler)))
             ->createOrderForCompany('00000000-0000-0000-0000-000000000000', $this->getTestOrder());
-        self::assertEquals('A12345', $response->getOrderNumber());
-        self::assertIsArray($response->getPayload());
-        self::assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
+        $this->assertEquals('A12345', $response->getOrderNumber());
+        $this->assertIsArray($response->getPayload());
+        $this->assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
     }
 
     public function testUpdateOrder(): void
@@ -111,9 +111,9 @@ class OrderApiTest extends AbstractApiTestCase
         ]);
         $response = (new OrderApi($this->getClient($handler)))
             ->updateOrder('00000000-0000-0000-0000-000000000000', $this->getTestOrder());
-        self::assertEquals('A12345', $response->getOrderNumber());
-        self::assertIsArray($response->getPayload());
-        self::assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
+        $this->assertEquals('A12345', $response->getOrderNumber());
+        $this->assertIsArray($response->getPayload());
+        $this->assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
     }
 
     public function testAddInvoice(): void
@@ -125,7 +125,7 @@ class OrderApiTest extends AbstractApiTestCase
             ->addInvoice('00000000-0000-0000-0000-000000000000', $this->getTestInvoice());
         $this->assertResponse($response);
         $invoice = $response->getInvoices()[0];
-        self::assertSame('invoice', $invoice->getDocumentType());
+        $this->assertSame('invoice', $invoice->getDocumentType());
     }
 
     public function testAddInvoiceWithoutType(): void
@@ -138,7 +138,7 @@ class OrderApiTest extends AbstractApiTestCase
             ->addInvoice('00000000-0000-0000-0000-000000000000', $this->getTestInvoiceWithoutType());
         $this->assertResponse($response);
         $invoice = $response->getInvoices()[0];
-        self::assertSame('invoice', $invoice->getDocumentType());
+        $this->assertSame('invoice', $invoice->getDocumentType());
     }
 
     public function testAddCreditNote(): void
@@ -151,7 +151,7 @@ class OrderApiTest extends AbstractApiTestCase
             ->addInvoice('00000000-0000-0000-0000-000000000000', $this->getTestCreditNote());
         $this->assertResponse($response);
         $invoice = $response->getInvoices()[0];
-        self::assertSame('credit_note', $invoice->getDocumentType());
+        $this->assertSame('credit_note', $invoice->getDocumentType());
     }
 
     public function testAddEmptyDocumentType(): void
@@ -164,7 +164,7 @@ class OrderApiTest extends AbstractApiTestCase
             ->addInvoice('00000000-0000-0000-0000-000000000000', $this->getTestDocumentEmptyType());
         $this->assertResponse($response);
         $invoice = $response->getInvoices()[0];
-        self::assertSame('invoice', $invoice->getDocumentType());
+        $this->assertSame('invoice', $invoice->getDocumentType());
     }
 
     public function testDeleteMailAddressFilter(): void
@@ -176,10 +176,10 @@ class OrderApiTest extends AbstractApiTestCase
         try {
             $api->deleteOrder('00000000-0000-0000-0000-000000000000');
             $anExceptionWasThrown = false;
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             $anExceptionWasThrown = true;
         }
-        self::assertFalse($anExceptionWasThrown);
+        $this->assertFalse($anExceptionWasThrown);
     }
 
     private function getTestOrder(): Order
@@ -238,16 +238,16 @@ class OrderApiTest extends AbstractApiTestCase
      */
     public function assertResponse(Order $response): void
     {
-        self::assertEquals('A12345', $response->getOrderNumber());
-        self::assertIsArray($response->getPayload());
-        self::assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
-        self::assertIsArray($response->getInvoices());
+        $this->assertEquals('A12345', $response->getOrderNumber());
+        $this->assertIsArray($response->getPayload());
+        $this->assertSame(['items' => [['foo' => 'bar']]], $response->getPayload());
+        $this->assertIsArray($response->getInvoices());
         $invoice = $response->getInvoices()[0];
-        self::assertSame('Test-Title', $invoice->getTitle());
-        self::assertSame('https://dienmam.com/invoice', $invoice->getLink());
-        self::assertSame((new \DateTimeImmutable('2020-01-10T00:00:00+00:00'))->getTimestamp(), $invoice->getDate()->getTimestamp());
-        self::assertSame('I12345', $invoice->getNumber());
-        self::assertSame('in_1234', $invoice->getIdentifier());
+        $this->assertSame('Test-Title', $invoice->getTitle());
+        $this->assertSame('https://dienmam.com/invoice', $invoice->getLink());
+        $this->assertSame((new \DateTimeImmutable('2020-01-10T00:00:00+00:00'))->getTimestamp(), $invoice->getDate()->getTimestamp());
+        $this->assertSame('I12345', $invoice->getNumber());
+        $this->assertSame('in_1234', $invoice->getIdentifier());
     }
 
     private function getTestCreditNote(): Invoice

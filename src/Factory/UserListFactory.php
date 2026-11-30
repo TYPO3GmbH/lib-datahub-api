@@ -26,8 +26,6 @@ class UserListFactory extends AbstractFactory
      */
     public static function fromArray(array $list): array
     {
-        return array_map(static function (array $data): User {
-            return UserFactory::fromArray($data);
-        }, $list['entities']);
+        return array_map(UserFactory::fromArray(...), $list['entities']);
     }
 }

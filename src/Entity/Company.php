@@ -16,7 +16,7 @@ use T3G\DatahubApiLibrary\Enum\CompanyType;
 use T3G\DatahubApiLibrary\Enum\EmployeeRole;
 use T3G\DatahubApiLibrary\Enum\SubscriptionType;
 
-class Company implements \JsonSerializable
+class Company implements \JsonSerializable, \Stringable
 {
     private string $uuid;
     private string $companyType = CompanyType::AGENCY;
@@ -116,9 +116,7 @@ class Company implements \JsonSerializable
             'country' => $this->getCountry(),
             'domain' => $this->getDomain(),
             'backlink' => $this->getBacklink(),
-            'mapLocations' => array_map(static function (Address $a) {
-                return $a->getUuid();
-            }, $this->getMapLocations()),
+            'mapLocations' => array_map(static fn (Address $a) => $a->getUuid(), $this->getMapLocations()),
             'teaserText' => $this->getTeaserText(),
             'profilePageText' => $this->getProfilePageText(),
             'contactFormAddress' => $this->getContactFormAddress(),
@@ -266,9 +264,7 @@ class Company implements \JsonSerializable
      */
     public function getAddressesByType(int $type): array
     {
-        return array_values(array_filter($this->getAddresses(), static function (Address $address) use ($type) {
-            return $type === ($address->getType() & $type);
-        }));
+        return array_values(array_filter($this->getAddresses(), static fn (Address $address) => $type === ($address->getType() & $type)));
     }
 
     /**
@@ -521,9 +517,7 @@ class Company implements \JsonSerializable
      */
     public function getInvoiceAddresses(): iterable
     {
-        return new \ArrayIterator(array_values(array_filter($this->addresses, static function (Address $address) {
-            return $address->isInvoiceAddress();
-        })));
+        return new \ArrayIterator(array_values(array_filter($this->addresses, static fn (Address $address) => $address->isInvoiceAddress())));
     }
 
     /**
@@ -531,9 +525,7 @@ class Company implements \JsonSerializable
      */
     public function getPostalAddresses(): iterable
     {
-        return new \ArrayIterator(array_values(array_filter($this->addresses, static function (Address $address) {
-            return $address->isPostalAddress();
-        })));
+        return new \ArrayIterator(array_values(array_filter($this->addresses, static fn (Address $address) => $address->isPostalAddress())));
     }
 
     /**
@@ -541,9 +533,7 @@ class Company implements \JsonSerializable
      */
     public function getDeliveryAddresses(): iterable
     {
-        return new \ArrayIterator(array_values(array_filter($this->addresses, static function (Address $address) {
-            return $address->isDeliveryAddress();
-        })));
+        return new \ArrayIterator(array_values(array_filter($this->addresses, static fn (Address $address) => $address->isDeliveryAddress())));
     }
 
     /**
@@ -551,9 +541,7 @@ class Company implements \JsonSerializable
      */
     public function getLocationAddresses(): iterable
     {
-        return new \ArrayIterator(array_values(array_filter($this->addresses, static function (Address $address) {
-            return $address->isLocationAddress();
-        })));
+        return new \ArrayIterator(array_values(array_filter($this->addresses, static fn (Address $address) => $address->isLocationAddress())));
     }
 
     public function getDomain(): ?string

@@ -16,10 +16,12 @@ $finder = PhpCsFixer\Finder::create()
 return (new PhpCsFixer\Config())
     ->setParallelConfig(PhpCsFixer\Runner\Parallel\ParallelConfigFactory::detect())
     ->setCacheFile(__DIR__ . '/.php-cs-fixer.cache')
+    // The code base uses no syntax newer than PHP 8.5, the latest syntax PHP-CS-Fixer supports
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRiskyAllowed(true)
     ->setRules([
         '@Symfony' => true,
-        '@PHP82Migration' => true,
+        '@PHP8x2Migration' => true,
         'declare_strict_types' => true,
         'array_syntax' => ['syntax' => 'short'],
         'concat_space' => ['spacing' => 'one'],
@@ -38,6 +40,6 @@ return (new PhpCsFixer\Config())
             'assertions' => ['assertEquals', 'assertSame', 'assertNotEquals', 'assertNotSame']
         ],
         'php_unit_mock_short_will_return' => true,
-        'php_unit_test_case_static_method_calls' => ['call_type' => 'self'],
+        'php_unit_test_case_static_method_calls' => ['call_type' => 'this'],
     ])
     ->setFinder($finder);

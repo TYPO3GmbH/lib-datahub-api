@@ -22,8 +22,8 @@ class EnumApiTest extends AbstractApiTestCase
         ]);
         $api = new EnumApi($this->getClient($handler));
         $response = $api->getCertificationStatusses();
-        self::assertContains('Passed', $response);
-        self::assertArrayHasKey('PASSED', $response);
+        $this->assertContains('Passed', $response);
+        $this->assertArrayHasKey('PASSED', $response);
     }
 
     public function testGetCertificationTypes(): void
@@ -33,9 +33,9 @@ class EnumApiTest extends AbstractApiTestCase
         ]);
         $api = new EnumApi($this->getClient($handler));
         $response = $api->getCertificationTypes();
-        self::assertIsArray($response);
-        self::assertContains('TCCI', $response);
-        self::assertArrayHasKey('TCCI', $response);
+        $this->assertIsArray($response);
+        $this->assertContains('TCCI', $response);
+        $this->assertArrayHasKey('TCCI', $response);
     }
 
     public function testGetEmployeeRoles(): void
@@ -45,9 +45,9 @@ class EnumApiTest extends AbstractApiTestCase
         ]);
         $api = new EnumApi($this->getClient($handler));
         $response = $api->getEmployeeRoles();
-        self::assertIsArray($response);
-        self::assertContains('Employee', $response);
-        self::assertArrayHasKey('EMPLOYEE', $response);
+        $this->assertIsArray($response);
+        $this->assertContains('Employee', $response);
+        $this->assertArrayHasKey('EMPLOYEE', $response);
     }
 
     public function testGetMembershipTypes(): void
@@ -57,9 +57,9 @@ class EnumApiTest extends AbstractApiTestCase
         ]);
         $api = new EnumApi($this->getClient($handler));
         $response = $api->getMembershipTypes();
-        self::assertIsArray($response);
-        self::assertContains('Community', $response);
-        self::assertArrayHasKey('COMMUNITY', $response);
+        $this->assertIsArray($response);
+        $this->assertContains('Community', $response);
+        $this->assertArrayHasKey('COMMUNITY', $response);
     }
 
     public function testGetLinkTypes(): void
@@ -69,9 +69,9 @@ class EnumApiTest extends AbstractApiTestCase
         ]);
         $api = new EnumApi($this->getClient($handler));
         $response = $api->getLinkTypes();
-        self::assertIsArray($response);
-        self::assertContains('Github', $response);
-        self::assertArrayHasKey('github', $response);
+        $this->assertIsArray($response);
+        $this->assertContains('Github', $response);
+        $this->assertArrayHasKey('github', $response);
     }
 
     public function testGetSubscriptionTypes(): void
@@ -81,11 +81,11 @@ class EnumApiTest extends AbstractApiTestCase
         ]);
         $api = new EnumApi($this->getClient($handler));
         $response = $api->getSubscriptionTypes();
-        self::assertIsArray($response);
-        self::assertContains('Membership', $response);
-        self::assertArrayHasKey('membership', $response);
-        self::assertContains('Professional Service Listing', $response);
-        self::assertArrayHasKey('psl', $response);
+        $this->assertIsArray($response);
+        $this->assertContains('Membership', $response);
+        $this->assertArrayHasKey('membership', $response);
+        $this->assertContains('Professional Service Listing', $response);
+        $this->assertArrayHasKey('psl', $response);
     }
 
     public function testGetSubscriptionStatus(): void
@@ -95,11 +95,11 @@ class EnumApiTest extends AbstractApiTestCase
         ]);
         $api = new EnumApi($this->getClient($handler));
         $response = $api->getSubscriptionTypes();
-        self::assertIsArray($response);
-        self::assertContains('Active subscription', $response);
-        self::assertArrayHasKey('active', $response);
-        self::assertContains('Past due payment', $response);
-        self::assertArrayHasKey('past_due', $response);
+        $this->assertIsArray($response);
+        $this->assertContains('Active subscription', $response);
+        $this->assertArrayHasKey('active', $response);
+        $this->assertContains('Past due payment', $response);
+        $this->assertArrayHasKey('past_due', $response);
     }
 
     public function testGetCompanyDeletionPreCheckTypesEnumResponse(): void
@@ -109,11 +109,11 @@ class EnumApiTest extends AbstractApiTestCase
         ]);
         $api = new EnumApi($this->getClient($handler));
         $response = $api->getCompanyDeletionPreCheckTypes();
-        self::assertIsArray($response);
-        self::assertContains('Info', $response);
-        self::assertArrayHasKey('info', $response);
-        self::assertContains('Blocking', $response);
-        self::assertArrayHasKey('blocking', $response);
+        $this->assertIsArray($response);
+        $this->assertContains('Info', $response);
+        $this->assertArrayHasKey('info', $response);
+        $this->assertContains('Blocking', $response);
+        $this->assertArrayHasKey('blocking', $response);
     }
 
     public function testGetTransferableTypesEnumResponse(): void
@@ -123,8 +123,8 @@ class EnumApiTest extends AbstractApiTestCase
         ]);
         $api = new EnumApi($this->getClient($handler));
         $response = $api->getTransferableTypes();
-        self::assertIsArray($response);
-        self::assertContains('elts', $response);
-        self::assertArrayHasKey('elts', $response);
+        $this->assertIsArray($response);
+        $this->assertContains('elts', $response);
+        $this->assertArrayHasKey('elts', $response);
     }
 }

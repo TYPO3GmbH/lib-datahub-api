@@ -26,8 +26,6 @@ class MailAddressFilterListFactory extends AbstractFactory
      */
     public static function fromArray(array $list): array
     {
-        return array_map(static function (array $data): MailAddressFilter {
-            return MailAddressFilterFactory::fromArray($data);
-        }, $list['entities']);
+        return array_map(MailAddressFilterFactory::fromArray(...), $list['entities']);
     }
 }

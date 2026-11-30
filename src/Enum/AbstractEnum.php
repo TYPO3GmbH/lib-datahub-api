@@ -22,7 +22,7 @@ abstract class AbstractEnum
 
     public static function getName(?string $option): string
     {
-        return static::$optionNames[$option] ?? ('Unknown option (' . $option . ')');
+        return static::$optionNames[$option ?? ''] ?? ('Unknown option (' . $option . ')');
     }
 
     /**

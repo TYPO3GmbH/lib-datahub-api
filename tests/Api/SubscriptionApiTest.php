@@ -22,9 +22,9 @@ class SubscriptionApiTest extends AbstractApiTestCase
         ]);
         $api = new SubscriptionApi($this->getClient($handler));
         $response = $api->getSubscription('11111111-1111-1111-1111-111111111111');
-        self::assertEquals('11111111-1111-1111-1111-111111111111', $response->getUuid());
-        self::assertEquals('BRONZE', $response->getSubscriptionSubType());
-        self::assertEquals('membership', $response->getSubscriptionType());
+        $this->assertEquals('11111111-1111-1111-1111-111111111111', $response->getUuid());
+        $this->assertEquals('BRONZE', $response->getSubscriptionSubType());
+        $this->assertEquals('membership', $response->getSubscriptionType());
     }
 
     public function testTransferSubscriptionToOrganization(): void
@@ -34,8 +34,8 @@ class SubscriptionApiTest extends AbstractApiTestCase
         ]);
         $api = new SubscriptionApi($this->getClient($handler));
         $response = $api->transferSubscriptionToOrganization('11111111-1111-1111-1111-111111111111', '11111111-1111-1111-1111-111111111111');
-        self::assertEquals('11111111-1111-1111-1111-111111111111', $response->getUuid());
-        self::assertEquals('BRONZE', $response->getSubscriptionSubType());
-        self::assertEquals('membership', $response->getSubscriptionType());
+        $this->assertEquals('11111111-1111-1111-1111-111111111111', $response->getUuid());
+        $this->assertEquals('BRONZE', $response->getSubscriptionSubType());
+        $this->assertEquals('membership', $response->getSubscriptionType());
     }
 }

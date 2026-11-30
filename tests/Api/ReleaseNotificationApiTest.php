@@ -30,9 +30,9 @@ class ReleaseNotificationApiTest extends AbstractApiTestCase
         $response = (new ReleaseNotificationApi($this->getClient($handler)))
             ->createReleaseNotification($releaseNotification);
 
-        self::assertEquals($releaseNotification->name, $response->getName());
-        self::assertEquals($releaseNotification->email, $response->getEmail());
-        self::assertEquals($releaseNotification->instance, $response->getEltsInstance()->getUuid());
+        $this->assertEquals($releaseNotification->name, $response->getName());
+        $this->assertEquals($releaseNotification->email, $response->getEmail());
+        $this->assertEquals($releaseNotification->instance, $response->getEltsInstance()->getUuid());
     }
 
     public function testGetReleaseNotification(): void
@@ -45,10 +45,10 @@ class ReleaseNotificationApiTest extends AbstractApiTestCase
         $response = (new ReleaseNotificationApi($this->getClient($handler)))
             ->getReleaseNotification('00000000-0000-0000-0000-000000000000');
 
-        self::assertEquals($releaseNotification->getUuid(), $response->getUuid());
-        self::assertEquals($releaseNotification->getName(), $response->getName());
-        self::assertEquals($releaseNotification->getEmail(), $response->getEmail());
-        self::assertEquals($releaseNotification->getAccepted(), $response->getAccepted());
+        $this->assertEquals($releaseNotification->getUuid(), $response->getUuid());
+        $this->assertEquals($releaseNotification->getName(), $response->getName());
+        $this->assertEquals($releaseNotification->getEmail(), $response->getEmail());
+        $this->assertEquals($releaseNotification->getAccepted(), $response->getAccepted());
     }
 
     public function testConfirmReleaseNotification(): void
@@ -61,10 +61,10 @@ class ReleaseNotificationApiTest extends AbstractApiTestCase
         $response = (new ReleaseNotificationApi($this->getClient($handler)))
             ->confirmReleaseNotification('00000000-0000-0000-0000-000000000000');
 
-        self::assertEquals($releaseNotification->getUuid(), $response->getUuid());
-        self::assertEquals($releaseNotification->getName(), $response->getName());
-        self::assertEquals($releaseNotification->getEmail(), $response->getEmail());
-        self::assertEquals($releaseNotification->getAccepted(), $response->getAccepted());
+        $this->assertEquals($releaseNotification->getUuid(), $response->getUuid());
+        $this->assertEquals($releaseNotification->getName(), $response->getName());
+        $this->assertEquals($releaseNotification->getEmail(), $response->getEmail());
+        $this->assertEquals($releaseNotification->getAccepted(), $response->getAccepted());
     }
 
     public function testDeleteReleaseNotification(): void
@@ -81,7 +81,7 @@ class ReleaseNotificationApiTest extends AbstractApiTestCase
             $anExceptionWasThrown = true;
         }
 
-        self::assertFalse($anExceptionWasThrown);
+        $this->assertFalse($anExceptionWasThrown);
     }
 
     private function getTestReleaseNotificationForGet(): ReleaseNotification

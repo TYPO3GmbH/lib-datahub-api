@@ -34,8 +34,8 @@ class Order implements \JsonSerializable
             'orderNumber' => $this->getOrderNumber(),
             'orderType' => $this->getOrderType(),
             'payload' => $this->getPayload(),
-            'user' => null !== $this->user ? $this->user->jsonSerialize() : null,
-            'company' => null !== $this->company ? $this->company->jsonSerialize() : null,
+            'user' => $this->user?->jsonSerialize(),
+            'company' => $this->company?->jsonSerialize(),
         ];
     }
 
@@ -122,9 +122,7 @@ class Order implements \JsonSerializable
     public function getInvoicesOrderedByDate(): array
     {
         $sorted = $this->invoices;
-        usort($sorted, static function (Invoice $a, Invoice $b) {
-            return $a->getDate() <=> $b->getDate();
-        });
+        usort($sorted, static fn (Invoice $a, Invoice $b) => $a->getDate() <=> $b->getDate());
 
         return $sorted;
     }
@@ -144,9 +142,7 @@ class Order implements \JsonSerializable
      */
     public function removeInvoice(Invoice $invoice): self
     {
-        $this->invoices = array_filter($this->invoices, static function (Invoice $i) use ($invoice) {
-            return $i->getLink() !== $invoice->getLink();
-        });
+        $this->invoices = array_filter($this->invoices, static fn (Invoice $i) => $i->getLink() !== $invoice->getLink());
 
         return $this;
     }

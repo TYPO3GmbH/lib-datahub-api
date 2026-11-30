@@ -20,10 +20,10 @@ class CompanyInvitationFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = CompanyInvitationFactory::fromArray($data);
-        self::assertEquals($data['username'], $entity->getUsername());
-        self::assertEquals($data['email'], $entity->getEmail());
-        self::assertEquals($data['inviteCode'], $entity->getInviteCode());
-        self::assertEquals($data['validUntil'], $entity->getValidUntil()->format(\DateTimeInterface::ATOM));
+        $this->assertEquals($data['username'], $entity->getUsername());
+        $this->assertEquals($data['email'], $entity->getEmail());
+        $this->assertEquals($data['inviteCode'], $entity->getInviteCode());
+        $this->assertEquals($data['validUntil'], $entity->getValidUntil()->format(\DateTimeInterface::ATOM));
     }
 
     public static function factoryDataProvider(): array

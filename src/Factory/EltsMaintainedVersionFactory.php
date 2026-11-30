@@ -29,7 +29,7 @@ class EltsMaintainedVersionFactory extends AbstractFactory
         /** @var array<int, array{version: string, from: string, to: string, isPartnerExclusive: bool, ltsSupport: array{from: string|null, to: string|null}, eltsSupport: array{to: string|null}}> $arrayResponse */
         $arrayResponse = self::responseToArray($response);
         $data = array_map(
-            static fn (array $eltsInstanceData) => self::fromArray($eltsInstanceData),
+            self::fromArray(...),
             $arrayResponse
         );
 

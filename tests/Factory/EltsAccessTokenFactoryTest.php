@@ -21,11 +21,11 @@ class EltsAccessTokenFactoryTest extends TestCase
     {
         $entity = EltsAccessTokenFactory::fromArray($data);
 
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['name'], $entity->getName());
-        self::assertEquals($data['description'] ?? null, $entity->getDescription());
-        self::assertEquals($data['token'], $entity->getToken());
-        self::assertEquals($data['createdAt'], $entity->getCreatedAt()->format(\DateTimeInterface::ATOM));
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['name'], $entity->getName());
+        $this->assertEquals($data['description'] ?? null, $entity->getDescription());
+        $this->assertEquals($data['token'], $entity->getToken());
+        $this->assertEquals($data['createdAt'], $entity->getCreatedAt()->format(\DateTimeInterface::ATOM));
     }
 
     public static function factoryDataProvider(): array

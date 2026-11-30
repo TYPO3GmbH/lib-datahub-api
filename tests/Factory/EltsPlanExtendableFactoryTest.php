@@ -27,12 +27,12 @@ class EltsPlanExtendableFactoryTest extends TestCase
             'isPartnerExclusive' => true,
         ]);
 
-        self::assertSame('Single Plan ELTS 8.7', $entity->getTitle());
-        self::assertSame('single', $entity->getType());
-        self::assertSame('8.7', $entity->getVersion());
-        self::assertSame('2-3', $entity->getRuntime());
-        self::assertEquals(new \DateTimeImmutable('2021-04-01T00:00:00+00:00'), $entity->getValidFrom());
-        self::assertEquals(new \DateTimeImmutable('2023-03-31T00:00:00+00:00'), $entity->getValidTo());
-        self::assertTrue($entity->isPartnerExclusive());
+        $this->assertSame('Single Plan ELTS 8.7', $entity->getTitle());
+        $this->assertSame('single', $entity->getType());
+        $this->assertSame('8.7', $entity->getVersion());
+        $this->assertSame('2-3', $entity->getRuntime());
+        $this->assertEquals(new \DateTimeImmutable('2021-04-01T00:00:00+00:00'), $entity->getValidFrom());
+        $this->assertEquals(new \DateTimeImmutable('2023-03-31T00:00:00+00:00'), $entity->getValidTo());
+        $this->assertTrue($entity->isPartnerExclusive());
     }
 }

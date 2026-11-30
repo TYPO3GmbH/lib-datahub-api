@@ -15,9 +15,9 @@ class Employee implements \JsonSerializable
     private string $uuid;
     private string $role;
     private \DateTimeInterface $joinedAt;
-    private ?\DateTimeInterface $leftAt;
-    private ?Company $company;
-    private ?User $user;
+    private ?\DateTimeInterface $leftAt = null;
+    private ?Company $company = null;
+    private ?User $user = null;
 
     /**
      * @return array<string, string>

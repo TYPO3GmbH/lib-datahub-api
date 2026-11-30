@@ -26,9 +26,9 @@ class OfferApiTest extends AbstractApiTestCase
         $response = (new OfferApi($this->getClient($handler)))
             ->createOfferForUser('oelie-boelie', $offerDto);
 
-        self::assertEquals($offerDto->payload, $response->getPayload());
-        self::assertEquals($offerDto->offerNumber, $response->getOfferNumber());
-        self::assertEquals($offerDto->cartIdentifier, $response->getCartIdentifier());
+        $this->assertEquals($offerDto->payload, $response->getPayload());
+        $this->assertEquals($offerDto->offerNumber, $response->getOfferNumber());
+        $this->assertEquals($offerDto->cartIdentifier, $response->getCartIdentifier());
     }
 
     public function testCreateOfferForCompany(): void
@@ -40,9 +40,9 @@ class OfferApiTest extends AbstractApiTestCase
         $response = (new OfferApi($this->getClient($handler)))
             ->createOfferForCompany('1174279d-9995-448a-bf79-ba77c797b9a0', $offerDto);
 
-        self::assertEquals($offerDto->payload, $response->getPayload());
-        self::assertEquals($offerDto->offerNumber, $response->getOfferNumber());
-        self::assertEquals($offerDto->cartIdentifier, $response->getCartIdentifier());
+        $this->assertEquals($offerDto->payload, $response->getPayload());
+        $this->assertEquals($offerDto->offerNumber, $response->getOfferNumber());
+        $this->assertEquals($offerDto->cartIdentifier, $response->getCartIdentifier());
     }
 
     public function testGetOffersForUser(): void
@@ -51,15 +51,15 @@ class OfferApiTest extends AbstractApiTestCase
             require __DIR__ . '/../Fixtures/GetOffersResponse.php',
         ]);
         $response = (new OfferApi($this->getClient($handler)))->getOffersForUser('oelie-boelie');
-        self::assertCount(1, $response);
+        $this->assertCount(1, $response);
 
-        self::assertSame('dd1183cd-b4d1-402e-a50b-17cc0c72acd9', $response[0]->getUuid());
-        self::assertSame('2021-04-12T00:00:00+00:00', $response[0]->getCreatedAt()->format(\DateTimeInterface::ATOM));
-        self::assertSame('2021-05-11T00:00:00+00:00', $response[0]->getValidUntil()->format(\DateTimeInterface::ATOM));
-        self::assertSame([], $response[0]->getPayload());
-        self::assertSame('TO-1234', $response[0]->getOfferNumber());
-        self::assertSame('any-identifier', $response[0]->getCartIdentifier());
-        self::assertSame(0.0, $response[0]->getTotal());
+        $this->assertSame('dd1183cd-b4d1-402e-a50b-17cc0c72acd9', $response[0]->getUuid());
+        $this->assertSame('2021-04-12T00:00:00+00:00', $response[0]->getCreatedAt()->format(\DateTimeInterface::ATOM));
+        $this->assertSame('2021-05-11T00:00:00+00:00', $response[0]->getValidUntil()->format(\DateTimeInterface::ATOM));
+        $this->assertSame([], $response[0]->getPayload());
+        $this->assertSame('TO-1234', $response[0]->getOfferNumber());
+        $this->assertSame('any-identifier', $response[0]->getCartIdentifier());
+        $this->assertSame(0.0, $response[0]->getTotal());
     }
 
     public function testGetOffersForCompany(): void
@@ -68,15 +68,15 @@ class OfferApiTest extends AbstractApiTestCase
             require __DIR__ . '/../Fixtures/GetOffersResponse.php',
         ]);
         $response = (new OfferApi($this->getClient($handler)))->getOffersForCompany('1174279d-9995-448a-bf79-ba77c797b9a0');
-        self::assertCount(1, $response);
+        $this->assertCount(1, $response);
 
-        self::assertSame('dd1183cd-b4d1-402e-a50b-17cc0c72acd9', $response[0]->getUuid());
-        self::assertSame('2021-04-12T00:00:00+00:00', $response[0]->getCreatedAt()->format(\DateTimeInterface::ATOM));
-        self::assertSame('2021-05-11T00:00:00+00:00', $response[0]->getValidUntil()->format(\DateTimeInterface::ATOM));
-        self::assertSame([], $response[0]->getPayload());
-        self::assertSame('TO-1234', $response[0]->getOfferNumber());
-        self::assertSame('any-identifier', $response[0]->getCartIdentifier());
-        self::assertSame(0.0, $response[0]->getTotal());
+        $this->assertSame('dd1183cd-b4d1-402e-a50b-17cc0c72acd9', $response[0]->getUuid());
+        $this->assertSame('2021-04-12T00:00:00+00:00', $response[0]->getCreatedAt()->format(\DateTimeInterface::ATOM));
+        $this->assertSame('2021-05-11T00:00:00+00:00', $response[0]->getValidUntil()->format(\DateTimeInterface::ATOM));
+        $this->assertSame([], $response[0]->getPayload());
+        $this->assertSame('TO-1234', $response[0]->getOfferNumber());
+        $this->assertSame('any-identifier', $response[0]->getCartIdentifier());
+        $this->assertSame(0.0, $response[0]->getTotal());
     }
 
     public function testGetOffer(): void
@@ -85,13 +85,13 @@ class OfferApiTest extends AbstractApiTestCase
             require __DIR__ . '/../Fixtures/GetOfferResponse.php',
         ]);
         $response = (new OfferApi($this->getClient($handler)))->getOffer('dd1183cd-b4d1-402e-a50b-17cc0c72acd9');
-        self::assertSame('dd1183cd-b4d1-402e-a50b-17cc0c72acd9', $response->getUuid());
-        self::assertSame('2021-04-12T11:16:12+00:00', $response->getCreatedAt()->format(\DateTimeInterface::ATOM));
-        self::assertSame('2021-05-11T00:00:00+00:00', $response->getValidUntil()->format(\DateTimeInterface::ATOM));
-        self::assertSame([], $response->getPayload());
-        self::assertSame('TO-1234', $response->getOfferNumber());
-        self::assertSame('any-identifier', $response->getCartIdentifier());
-        self::assertSame(4284.0, $response->getTotal());
+        $this->assertSame('dd1183cd-b4d1-402e-a50b-17cc0c72acd9', $response->getUuid());
+        $this->assertSame('2021-04-12T11:16:12+00:00', $response->getCreatedAt()->format(\DateTimeInterface::ATOM));
+        $this->assertSame('2021-05-11T00:00:00+00:00', $response->getValidUntil()->format(\DateTimeInterface::ATOM));
+        $this->assertSame([], $response->getPayload());
+        $this->assertSame('TO-1234', $response->getOfferNumber());
+        $this->assertSame('any-identifier', $response->getCartIdentifier());
+        $this->assertSame(4284.0, $response->getTotal());
     }
 
     private function getOfferDto(): CreateOfferDto

@@ -26,8 +26,6 @@ class ReservedUserListFactory extends AbstractFactory
      */
     public static function fromArray(array $list): array
     {
-        return array_map(static function (array $data): ReservedUser {
-            return ReservedUserFactory::fromArray($data);
-        }, $list['entities']);
+        return array_map(ReservedUserFactory::fromArray(...), $list['entities']);
     }
 }

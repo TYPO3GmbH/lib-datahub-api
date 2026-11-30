@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace T3G\DatahubApiLibrary\Demand;
 
-class SubscriptionFilterQuery
+class SubscriptionFilterQuery implements \Stringable
 {
     private string $subscriptionIdentifier = '';
 
@@ -27,7 +27,7 @@ class SubscriptionFilterQuery
     private ?string $company = null;
     private ?string $user = null;
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->getQueryAsString();
     }

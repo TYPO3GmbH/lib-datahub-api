@@ -20,12 +20,12 @@ class TechnicalContactFactoryTest extends TestCase
     public function testFactory(array $data): void
     {
         $entity = TechnicalContactFactory::fromArray($data);
-        self::assertEquals($data['uuid'], $entity->getUuid());
-        self::assertEquals($data['firstName'], $entity->getFirstName());
-        self::assertEquals($data['lastName'], $entity->getLastName());
-        self::assertEquals($data['email'], $entity->getEmail());
-        self::assertEquals($data['accepted'], $entity->getAccepted());
-        self::assertEquals($data['inherited'], $entity->getInherited());
+        $this->assertEquals($data['uuid'], $entity->getUuid());
+        $this->assertEquals($data['firstName'], $entity->getFirstName());
+        $this->assertEquals($data['lastName'], $entity->getLastName());
+        $this->assertEquals($data['email'], $entity->getEmail());
+        $this->assertEquals($data['accepted'], $entity->getAccepted());
+        $this->assertEquals($data['inherited'], $entity->getInherited());
     }
 
     public static function factoryDataProvider(): array

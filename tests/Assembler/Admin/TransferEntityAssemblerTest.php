@@ -27,10 +27,10 @@ class TransferEntityAssemblerTest extends TestCase
         $assembler = new TransferEntityAssembler();
         $dto = $assembler->create($data)->getDto();
 
-        self::assertSame($data['source'], $dto->source);
-        self::assertSame($data['target'], $dto->target);
-        self::assertSame($data['type'], $dto->type);
-        self::assertSame($data['entityDescriber'], $dto->entityDescriber);
+        $this->assertSame($data['source'], $dto->source);
+        $this->assertSame($data['target'], $dto->target);
+        $this->assertSame($data['type'], $dto->type);
+        $this->assertSame($data['entityDescriber'], $dto->entityDescriber);
     }
 
     public function testCanAssembleDtoWithOrganizationHelperMethods(): void
@@ -47,10 +47,10 @@ class TransferEntityAssemblerTest extends TestCase
             ->setTargetOrganization('f9243a32-6229-4e88-951f-4cb3f61cc4d8')
             ->getDto();
 
-        self::assertSame('organization:f12edb4c-fc02-494e-ac39-74f7ec5bbaaa', $dto->source);
-        self::assertSame('organization:f9243a32-6229-4e88-951f-4cb3f61cc4d8', $dto->target);
-        self::assertSame($data['type'], $dto->type);
-        self::assertSame($data['entityDescriber'], $dto->entityDescriber);
+        $this->assertSame('organization:f12edb4c-fc02-494e-ac39-74f7ec5bbaaa', $dto->source);
+        $this->assertSame('organization:f9243a32-6229-4e88-951f-4cb3f61cc4d8', $dto->target);
+        $this->assertSame($data['type'], $dto->type);
+        $this->assertSame($data['entityDescriber'], $dto->entityDescriber);
     }
 
     public function testCanAssembleDtoWithUserHelperMethods(): void
@@ -67,9 +67,9 @@ class TransferEntityAssemblerTest extends TestCase
             ->setTargetUser('barbaz')
             ->getDto();
 
-        self::assertSame('user:foobar', $dto->source);
-        self::assertSame('user:barbaz', $dto->target);
-        self::assertSame($data['type'], $dto->type);
-        self::assertSame($data['entityDescriber'], $dto->entityDescriber);
+        $this->assertSame('user:foobar', $dto->source);
+        $this->assertSame('user:barbaz', $dto->target);
+        $this->assertSame($data['type'], $dto->type);
+        $this->assertSame($data['entityDescriber'], $dto->entityDescriber);
     }
 }

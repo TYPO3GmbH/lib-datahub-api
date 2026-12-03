@@ -79,15 +79,13 @@ class DataHubClient
         $response = $this->httpClient->sendRequest($request);
 
         if ($this->logger) {
-            $this->logger->debug('[Datahub API Client] Datahub request', $this->getLogContext($request, $response));
-            $response->getBody()->seek(0);
+            $this->logger->debug('[Datahub API Client] Datahub request', $this->getLogContext($request, $response, false));
         }
 
         $code = $response->getStatusCode();
         if ((200 > $code || 400 <= $code) || ($response->hasHeader('content-type') && empty($this->substrArray('application/json', $response->getHeader('content-type'))))) {
             if ($this->logger) {
-                $this->logger->error('[Datahub API Client] Error carrying out Datahub request', $this->getLogContext($request, $response));
-                $response->getBody()->seek(0);
+                $this->logger->error('[Datahub API Client] Error carrying out Datahub request', $this->getLogContext($request, $response, true));
             }
             throw new DatahubResponseException($request, $response);
         }
@@ -108,14 +106,14 @@ class DataHubClient
     }
 
     /**
-     * @param RequestInterface  $request
-     * @param ResponseInterface $response
+     * Credentials in headers are redacted. The response content holds personal data, so it is only logged for
+     * failed requests.
      *
      * @return array<string, array<string, array<array<string>>|int|UriInterface|string>>
      *
      * @throws \JsonException
      */
-    private function getLogContext(RequestInterface $request, ResponseInterface $response): array
+    private function getLogContext(RequestInterface $request, ResponseInterface $response, bool $withResponseContent): array
     {
         $body = (string) $request->getBody();
         $bodyAsArray = [];
@@ -123,19 +121,24 @@ class DataHubClient
             $bodyAsArray = JsonUtility::decode($body);
         }
 
-        return [
+        $context = [
             'request' => [
                 'method' => $request->getMethod(),
                 'endpoint' => $request->getUri(),
                 'body' => json_encode(SecurityService::anonymizeSensitiveData($bodyAsArray), JSON_THROW_ON_ERROR),
                 'base_uri' => $this->baseUri,
-                'headers' => $request->getHeaders(),
+                'headers' => SecurityService::redactSensitiveHeaders($request->getHeaders()),
             ],
             'response' => [
                 'status_code' => $response->getStatusCode(),
-                'headers' => $response->getHeaders(),
-                'content' => (string) $response->getBody(),
+                'headers' => SecurityService::redactSensitiveHeaders($response->getHeaders()),
             ],
         ];
+        if ($withResponseContent) {
+            $context['response']['content'] = (string) $response->getBody();
+            $response->getBody()->seek(0);
+        }
+
+        return $context;
     }
 }

@@ -115,4 +115,36 @@ class SecurityServiceTest extends TestCase
     {
         $this->assertSame($expectedOutput, SecurityService::anonymizeSensitiveData($input));
     }
+
+    public static function sensitiveHeadersDataProvider(): array
+    {
+        return [
+            'authorization' => [
+                ['Authorization' => ['Bearer secret'], 'Content-Type' => ['application/json']],
+                ['Authorization' => ['**********'], 'Content-Type' => ['application/json']],
+            ],
+            'lowercase name' => [
+                ['authorization' => ['Bearer secret']],
+                ['authorization' => ['**********']],
+            ],
+            'proxy authorization' => [
+                ['Proxy-Authorization' => ['Basic secret']],
+                ['Proxy-Authorization' => ['**********']],
+            ],
+            'cookies' => [
+                ['Cookie' => ['session=secret'], 'Set-Cookie' => ['a=secret', 'b=secret']],
+                ['Cookie' => ['**********'], 'Set-Cookie' => ['**********', '**********']],
+            ],
+            'other headers' => [
+                ['Host' => ['datahub.typo3.com'], 'Accept' => ['application/json']],
+                ['Host' => ['datahub.typo3.com'], 'Accept' => ['application/json']],
+            ],
+        ];
+    }
+
+    #[DataProvider('sensitiveHeadersDataProvider')]
+    public function testRedactSensitiveHeaders(array $input, array $expectedOutput): void
+    {
+        $this->assertSame($expectedOutput, SecurityService::redactSensitiveHeaders($input));
+    }
 }

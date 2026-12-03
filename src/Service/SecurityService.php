@@ -33,4 +33,21 @@ class SecurityService
 
         return $data;
     }
+
+    /**
+     * @param string[][] $headers as returned by PSR-7 MessageInterface::getHeaders()
+     *
+     * @return string[][]
+     */
+    public static function redactSensitiveHeaders(array $headers): array
+    {
+        $sensitiveHeaders = ['authorization', 'proxy-authorization', 'cookie', 'set-cookie'];
+        foreach ($headers as $name => &$values) {
+            if (in_array(strtolower((string) $name), $sensitiveHeaders, true)) {
+                $values = array_fill(0, count($values), '**********');
+            }
+        }
+
+        return $headers;
+    }
 }

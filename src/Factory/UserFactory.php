@@ -19,6 +19,8 @@ class UserFactory extends AbstractFactory
 {
     public static function fromArray(array $data): User
     {
+        /** @var array<string, int> $openInvoices */
+        $openInvoices = $data['openInvoices'] ?? [];
         $user = (new User())
             ->setUserName($data['username'])
             ->setLastName($data['lastName'] ?? null)
@@ -28,6 +30,7 @@ class UserFactory extends AbstractFactory
             ->setDiscordId($data['discordId'] ?? null)
             ->setGravatarString($data['gravatarString'] ?? null)
             ->setStatus($data['status'])
+            ->setOpenInvoices($openInvoices)
             ->setTitle($data['title'] ?? null)
             ->setBio($data['bio'] ?? null)
             ->setPrivacySettings(PrivacySettingsFactory::fromArray($data['privacySettings'] ?? []))

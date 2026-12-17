@@ -105,23 +105,31 @@ class CompanyApi extends AbstractApi
     }
 
     /**
+     * With `$withOpenInvoices`, only owners, managers and service accounts get counts. All other employees get an empty list.
+     *
      * @throws ClientExceptionInterface
      * @throws DatahubResponseException
      * @throws InvalidUuidException
      */
-    public function getCompany(string $uuid, bool $withOrders = false, bool $withSubscriptions = false, bool $withVoucherCodes = false, bool $withEltsPlans = false): Company
+    public function getCompany(string $uuid, bool $withOrders = false, bool $withSubscriptions = false, bool $withVoucherCodes = false, bool $withEltsPlans = false, bool $withOpenInvoices = false): Company
     {
         $this->isValidUuidOrThrow($uuid);
+
+        $query = [
+            'withOrders' => (int) $withOrders,
+            'withSubscriptions' => (int) $withSubscriptions,
+            'withVoucherCodes' => (int) $withVoucherCodes,
+            'withEltsPlans' => (int) $withEltsPlans,
+        ];
+        // Only sent if set, so the URI of all other requests stays the same
+        if ($withOpenInvoices) {
+            $query['withOpenInvoices'] = 1;
+        }
 
         return CompanyFactory::fromResponse(
             $this->client->request(
                 'GET',
-                self::uri('/companies/' . $uuid)->withQuery(http_build_query([
-                    'withOrders' => (int) $withOrders,
-                    'withSubscriptions' => (int) $withSubscriptions,
-                    'withVoucherCodes' => (int) $withVoucherCodes,
-                    'withEltsPlans' => (int) $withEltsPlans,
-                ]))
+                self::uri('/companies/' . $uuid)->withQuery(http_build_query($query))
             )
         );
     }

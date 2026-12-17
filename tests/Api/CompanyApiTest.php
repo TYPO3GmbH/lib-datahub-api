@@ -11,6 +11,8 @@ declare(strict_types=1);
 namespace T3G\DatahubApiLibrary\Tests\Api;
 
 use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
 use T3G\DatahubApiLibrary\Api\CompanyApi;
 use T3G\DatahubApiLibrary\Assembler\Admin\MergeCompanyAssembler;
 use T3G\DatahubApiLibrary\Demand\OrganizationSearchDemand;
@@ -48,6 +50,23 @@ class CompanyApiTest extends AbstractApiTestCase
             'membership' => 'GOLD',
             'partnerTypes' => [],
         ], $response->getStatus());
+    }
+
+    public function testGetCompanySendsWithOpenInvoicesOnlyIfSet(): void
+    {
+        $history = [];
+        $handlerStack = HandlerStack::create(new MockHandler([
+            require __DIR__ . '/../Fixtures/GetCompanyResponse.php',
+            require __DIR__ . '/../Fixtures/GetCompanyResponse.php',
+        ]));
+        $handlerStack->push(Middleware::history($history));
+        $api = new CompanyApi($this->getClient($handlerStack));
+
+        $api->getCompany('f6d9dad1-ad8e-4607-80ec-df361ede7e5b');
+        $api->getCompany('f6d9dad1-ad8e-4607-80ec-df361ede7e5b', withOpenInvoices: true);
+
+        $this->assertSame('withOrders=0&withSubscriptions=0&withVoucherCodes=0&withEltsPlans=0', $history[0]['request']->getUri()->getQuery());
+        $this->assertSame('withOrders=0&withSubscriptions=0&withVoucherCodes=0&withEltsPlans=0&withOpenInvoices=1', $history[1]['request']->getUri()->getQuery());
     }
 
     public function testDeletionPreCheck(): void

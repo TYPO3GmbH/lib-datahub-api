@@ -42,6 +42,13 @@ class Company implements \JsonSerializable, \Stringable
     private array $status = [];
 
     /**
+     * The due invoices per order type, e.g. `['elts' => 2]`. Read only, see `withOpenInvoices` of CompanyApi::getCompany() and UserApi::getCompanies().
+     *
+     * @var array<string, int>
+     */
+    private array $openInvoices = [];
+
+    /**
      * @var EmailAddress[]
      */
     private array $emailAddresses = [];
@@ -920,6 +927,24 @@ class Company implements \JsonSerializable, \Stringable
     public function setStatus(array $status): Company
     {
         $this->status = $status;
+
+        return $this;
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function getOpenInvoices(): array
+    {
+        return $this->openInvoices;
+    }
+
+    /**
+     * @param array<string, int> $openInvoices
+     */
+    public function setOpenInvoices(array $openInvoices): Company
+    {
+        $this->openInvoices = $openInvoices;
 
         return $this;
     }

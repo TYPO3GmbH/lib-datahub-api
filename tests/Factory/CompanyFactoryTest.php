@@ -81,6 +81,7 @@ class CompanyFactoryTest extends TestCase
         }
         $this->assertSame($data['status'], $entity->getStatus());
         $this->assertSame($data['status']['blockedFromPurchase'] ?? false, $entity->isBlockedFromPurchase());
+        $this->assertSame($data['openInvoices'] ?? [], $entity->getOpenInvoices());
     }
 
     public static function factoryDataProvider(): array
@@ -93,6 +94,7 @@ class CompanyFactoryTest extends TestCase
                     'title' => 'Lidl',
                     'email' => 'lidl-people@example.com',
                     'vatId' => 'DE 123 456 789',
+                    'openInvoices' => ['elts' => 2, 'other' => 1],
                     'emailAddresses' => [[
                         'uuid' => '652a0b52-7f69-4f81-882f-343592ae26aa',
                         'email' => 'oelie@boelie.nl',

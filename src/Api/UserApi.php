@@ -78,27 +78,35 @@ class UserApi extends AbstractApi
      * @param bool   $withEltsAccessTokens
      * @param bool   $withEltsGitPublicTokens
      * @param bool   $withPrivacySettings
+     * @param bool   $withSystemMessageViews
+     * @param bool   $withOpenInvoices
      *
      * @return User
      *
      * @throws ClientExceptionInterface
      * @throws DatahubResponseException
      */
-    public function getUser(string $username, bool $withOrders = false, bool $withSubscriptions = false, bool $withVoucherCodes = false, bool $withEltsPlans = false, bool $withEltsAccessTokens = false, bool $withEltsGitPublicTokens = false, bool $withPrivacySettings = false, bool $withSystemMessageViews = false): User
+    public function getUser(string $username, bool $withOrders = false, bool $withSubscriptions = false, bool $withVoucherCodes = false, bool $withEltsPlans = false, bool $withEltsAccessTokens = false, bool $withEltsGitPublicTokens = false, bool $withPrivacySettings = false, bool $withSystemMessageViews = false, bool $withOpenInvoices = false): User
     {
+        $query = [
+            'withOrders' => (int) $withOrders,
+            'withSubscriptions' => (int) $withSubscriptions,
+            'withVoucherCodes' => (int) $withVoucherCodes,
+            'withEltsPlans' => (int) $withEltsPlans,
+            'withEltsAccessTokens' => (int) $withEltsAccessTokens,
+            'withEltsGitPublicTokens' => (int) $withEltsGitPublicTokens,
+            'withPrivacySettings' => (int) $withPrivacySettings,
+            'withSystemMessageViews' => (int) $withSystemMessageViews,
+        ];
+        // Only sent if set, so the URI of all other requests stays the same
+        if ($withOpenInvoices) {
+            $query['withOpenInvoices'] = 1;
+        }
+
         return UserFactory::fromResponse(
             $this->client->request(
                 'GET',
-                self::uri('/users/' . mb_strtolower($username))->withQuery(http_build_query([
-                    'withOrders' => (int) $withOrders,
-                    'withSubscriptions' => (int) $withSubscriptions,
-                    'withVoucherCodes' => (int) $withVoucherCodes,
-                    'withEltsPlans' => (int) $withEltsPlans,
-                    'withEltsAccessTokens' => (int) $withEltsAccessTokens,
-                    'withEltsGitPublicTokens' => (int) $withEltsGitPublicTokens,
-                    'withPrivacySettings' => (int) $withPrivacySettings,
-                    'withSystemMessageViews' => (int) $withSystemMessageViews,
-                ])),
+                self::uri('/users/' . mb_strtolower($username))->withQuery(http_build_query($query)),
             )
         );
     }
@@ -160,12 +168,13 @@ class UserApi extends AbstractApi
      * @throws ClientExceptionInterface
      * @throws DatahubResponseException
      */
-    public function getCompanies(string $username): array
+    public function getCompanies(string $username, bool $withOpenInvoices = false): array
     {
-        $data = $this->client->request(
-            'GET',
-            self::uri('/users/' . mb_strtolower($username) . '/companies')
-        );
+        $uri = self::uri('/users/' . mb_strtolower($username) . '/companies');
+        if ($withOpenInvoices) {
+            $uri = $uri->withQuery(http_build_query(['withOpenInvoices' => 1]));
+        }
+        $data = $this->client->request('GET', $uri);
         $data = JsonUtility::decode((string) $data->getBody());
 
         $history = [];

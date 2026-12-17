@@ -38,6 +38,7 @@ class UserFactoryTest extends TestCase
         $this->assertCount(count($data['subscriptions'] ?? []), $entity->getSubscriptions());
         $this->assertEquals($data['emailAddresses'][0]['email'], $entity->getPrimaryEmail());
         $this->assertSame($data['status'], $entity->getStatus());
+        $this->assertSame($data['openInvoices'] ?? [], $entity->getOpenInvoices());
     }
 
     public static function factoryDataProvider(): array
@@ -61,6 +62,7 @@ class UserFactoryTest extends TestCase
                         'membership' => MembershipType::COMMUNITY,
                         'certifications' => [CertificationType::TCCD],
                     ],
+                    'openInvoices' => ['elts' => 2, 'membership' => 1],
                 ],
             ],
             'allValuesSet and relations' => [

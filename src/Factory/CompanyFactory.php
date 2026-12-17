@@ -20,6 +20,8 @@ class CompanyFactory extends AbstractFactory
 {
     public static function fromArray(array $data): Company
     {
+        /** @var array<string, int> $openInvoices */
+        $openInvoices = $data['openInvoices'] ?? [];
         $company = (new Company())
             ->setTitle($data['title'])
             ->setUuid($data['uuid'])
@@ -38,7 +40,8 @@ class CompanyFactory extends AbstractFactory
             ->setHeadquarter(isset($data['headquarter']) ? AddressFactory::fromArray($data['headquarter']) : null)
             ->setFoundingPartner($data['foundingPartner'] ?? false)
             ->setInvoiceAllowed($data['invoiceAllowed'] ?? false)
-            ->setStatus($data['status']);
+            ->setStatus($data['status'])
+            ->setOpenInvoices($openInvoices);
 
         if (is_array($data['status']) && true === ($data['status']['blockedFromPurchase'] ?? false)) {
             $company->setBlockedFromPurchase(true);

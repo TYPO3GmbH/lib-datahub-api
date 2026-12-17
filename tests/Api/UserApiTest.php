@@ -11,6 +11,9 @@ declare(strict_types=1);
 namespace T3G\DatahubApiLibrary\Tests\Api;
 
 use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
+use Psr\Http\Message\RequestInterface;
 use T3G\DatahubApiLibrary\Api\UserApi;
 use T3G\DatahubApiLibrary\Entity\Certification;
 use T3G\DatahubApiLibrary\Entity\User;
@@ -136,6 +139,40 @@ class UserApiTest extends AbstractApiTestCase
         $this->assertEquals('Dien Mam International', $response[0]->getCompany()->getTitle());
     }
 
+    public function testGetUserSendsWithOpenInvoicesOnlyIfSet(): void
+    {
+        $history = [];
+        $handlerStack = HandlerStack::create(new MockHandler([
+            require __DIR__ . '/../Fixtures/GetUserResponse.php',
+            require __DIR__ . '/../Fixtures/GetUserResponse.php',
+        ]));
+        $handlerStack->push(Middleware::history($history));
+        $api = new UserApi($this->getClient($handlerStack));
+
+        $api->getUser('oelie-boelie');
+        $api->getUser('oelie-boelie', withOpenInvoices: true);
+
+        $this->assertStringNotContainsString('withOpenInvoices', $this->getRequest($history, 0)->getUri()->getQuery());
+        $this->assertStringContainsString('withOpenInvoices=1', $this->getRequest($history, 1)->getUri()->getQuery());
+    }
+
+    public function testGetCompaniesSendsWithOpenInvoicesOnlyIfSet(): void
+    {
+        $history = [];
+        $handlerStack = HandlerStack::create(new MockHandler([
+            require __DIR__ . '/../Fixtures/GetUserCompaniesResponse.php',
+            require __DIR__ . '/../Fixtures/GetUserCompaniesResponse.php',
+        ]));
+        $handlerStack->push(Middleware::history($history));
+        $api = new UserApi($this->getClient($handlerStack));
+
+        $api->getCompanies('oelie-boelie');
+        $api->getCompanies('oelie-boelie', true);
+
+        $this->assertSame('', $this->getRequest($history, 0)->getUri()->getQuery());
+        $this->assertSame('withOpenInvoices=1', $this->getRequest($history, 1)->getUri()->getQuery());
+    }
+
     public function getTestUser(): User
     {
         return (new User())
@@ -220,5 +257,13 @@ class UserApiTest extends AbstractApiTestCase
         $this->assertCount(2, $response->getLinks());
         $this->assertCount(1, $response->getCertifications());
         $this->assertEquals('COMMUNITY', $response->getMembership()->getSubscriptionSubType());
+    }
+
+    /**
+     * @param array<int, array{request: RequestInterface}> $history
+     */
+    private function getRequest(array $history, int $index): RequestInterface
+    {
+        return $history[$index]['request'];
     }
 }

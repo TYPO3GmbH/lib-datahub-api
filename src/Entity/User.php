@@ -106,6 +106,13 @@ class User implements \JsonSerializable
     private ?bool $publicProfileDisabled = null;
 
     /**
+     * The due invoices per order type, e.g. `['elts' => 2]`. Read only, see `withOpenInvoices` of UserApi::getUser() and UserApi::getCompanies().
+     *
+     * @var array<string, int>
+     */
+    private array $openInvoices = [];
+
+    /**
      * @return array<string, mixed>
      */
     public function jsonSerialize(): array
@@ -903,6 +910,24 @@ class User implements \JsonSerializable
     public function setPublicProfileDisabled(?bool $publicProfileDisabled): User
     {
         $this->publicProfileDisabled = $publicProfileDisabled;
+
+        return $this;
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function getOpenInvoices(): array
+    {
+        return $this->openInvoices;
+    }
+
+    /**
+     * @param array<string, int> $openInvoices
+     */
+    public function setOpenInvoices(array $openInvoices): User
+    {
+        $this->openInvoices = $openInvoices;
 
         return $this;
     }

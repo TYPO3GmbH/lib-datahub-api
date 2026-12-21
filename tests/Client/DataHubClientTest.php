@@ -45,6 +45,18 @@ class DataHubClientTest extends TestCase
         $this->assertStringNotContainsString('SomeToken', json_encode($context, JSON_THROW_ON_ERROR));
     }
 
+    public function testSuccessfulRequestLogsResponseContentWhenEnabled(): void
+    {
+        $client = $this->getClient(new Response(200, ['Content-Type' => 'application/json'], '{"email":"jane@example.com"}'), true);
+
+        $response = $client->request('GET', new Uri('/users/jane'));
+
+        $this->assertSame('{"email":"jane@example.com"}', (string) $response->getBody());
+        $context = $this->getLogContext(Level::Debug, '[Datahub API Client] Datahub request');
+        $this->assertSame('{"email":"jane@example.com"}', $context['response']['content']);
+        $this->assertSame(['**********'], $context['request']['headers']['Authorization']);
+    }
+
     public function testFailedRequestLogsResponseContentWithoutToken(): void
     {
         $client = $this->getClient(new Response(403, ['Content-Type' => 'application/json'], '{"title":"Forbidden"}'));
@@ -60,12 +72,12 @@ class DataHubClientTest extends TestCase
         $this->assertSame('{"title":"Forbidden"}', $context['response']['content']);
     }
 
-    private function getClient(Response $response): DataHubClient
+    private function getClient(Response $response, bool $logResponseContent = false): DataHubClient
     {
         $logger = new Logger('testing-channel');
         $logger->pushHandler($this->logHandler);
 
-        return new DataHubClient(new Client(['handler' => new MockHandler([$response])]), new HttpFactory(), 'SomeToken', 'https://datahub.typo3.com/api', $logger);
+        return new DataHubClient(new Client(['handler' => new MockHandler([$response])]), new HttpFactory(), 'SomeToken', 'https://datahub.typo3.com/api', $logger, $logResponseContent);
     }
 
     /**

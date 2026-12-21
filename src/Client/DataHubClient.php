@@ -27,8 +27,10 @@ class DataHubClient
 {
     /**
      * @param TokenServiceInterface|string|null $token
+     * @param bool                              $logResponseContent Also log the response content of successful requests. It holds personal data,
+     *                                                              so enable it only for local debugging, e.g. to show it in a profiler.
      */
-    public function __construct(private ClientInterface $httpClient, private readonly RequestFactoryInterface $requestFactory, private $token = null, private readonly string $baseUri = 'https://datahub.typo3.com/api', private readonly ?LoggerInterface $logger = null)
+    public function __construct(private ClientInterface $httpClient, private readonly RequestFactoryInterface $requestFactory, private $token = null, private readonly string $baseUri = 'https://datahub.typo3.com/api', private readonly ?LoggerInterface $logger = null, private readonly bool $logResponseContent = false)
     {
     }
 
@@ -79,7 +81,7 @@ class DataHubClient
         $response = $this->httpClient->sendRequest($request);
 
         if ($this->logger) {
-            $this->logger->debug('[Datahub API Client] Datahub request', $this->getLogContext($request, $response, false));
+            $this->logger->debug('[Datahub API Client] Datahub request', $this->getLogContext($request, $response, $this->logResponseContent));
         }
 
         $code = $response->getStatusCode();
@@ -107,7 +109,7 @@ class DataHubClient
 
     /**
      * Credentials in headers are redacted. The response content holds personal data, so it is only logged for
-     * failed requests.
+     * failed requests, unless the client was created with $logResponseContent.
      *
      * @return array<string, array<string, array<array<string>>|int|UriInterface|string>>
      *
